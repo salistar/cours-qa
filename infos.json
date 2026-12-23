@@ -1,0 +1,95 @@
+{
+  "cle": "qa",
+  "titre": "QA : du test au pilotage de la qualité",
+  "sousTitre": "Le métier de QA de bout en bout, avec Idriss Kriouile, Tech Lead Automation et QA",
+  "niveau": "Débutant à avancé",
+  "prerequis": [
+    "Savoir utiliser un ordinateur et un navigateur",
+    "Avoir ouvert un terminal au moins une fois",
+    "Python 3.10 ou plus récent pour les TP"
+  ],
+  "acquis": [
+    "Je sais expliquer le rôle du QA à chaque étape d'un projet.",
+    "Je sais écrire un plan de test d'une page, fondé sur les risques.",
+    "Je sais écrire des cas de test clairs et des scénarios Gherkin lisibles par le métier.",
+    "Je sais décrire un défaut que l'on peut corriger sans me rappeler.",
+    "Je sais tester une API : statuts, règles, droits, répétition et effets.",
+    "Je sais choisir quoi automatiser et construire une porte qualité dans la CI.",
+    "Je sais préparer un tir de charge et contrôler la sécurité et l'accessibilité de base.",
+    "Je sais donner un avis de livraison et me préparer au rôle de QA Lead."
+  ],
+  "modules": [
+    {
+      "n": 1,
+      "slug": "role-et-mission",
+      "titre": "Le rôle et la mission du QA",
+      "objectif": "Savoir expliquer ce que fait un QA, à quel moment il agit et ce qu'il apporte à l'équipe."
+    },
+    {
+      "n": 2,
+      "slug": "strategie-et-plan",
+      "titre": "Stratégie et plan de test",
+      "objectif": "Construire une stratégie courte et un plan d'une page qui aident vraiment à décider."
+    },
+    {
+      "n": 3,
+      "slug": "cas-de-test-et-gherkin",
+      "titre": "Bons cas de test et scénarios Gherkin",
+      "objectif": "Écrire des cas de test que tout le monde peut rejouer, puis des scénarios que le métier peut relire."
+    },
+    {
+      "n": 4,
+      "slug": "bugs-et-risques",
+      "titre": "Rapport de bug et priorisation par les risques",
+      "objectif": "Décrire un défaut que l'on peut corriger sans te rappeler, et choisir quoi tester quand le temps manque."
+    },
+    {
+      "n": 5,
+      "slug": "tester-une-api",
+      "titre": "Tester une API : HTTP, statuts et contrats",
+      "objectif": "Comprendre un échange HTTP et tester une API au-delà du simple « 200 OK »."
+    },
+    {
+      "n": 6,
+      "slug": "donnees-et-environnements",
+      "titre": "Données de test et environnements",
+      "objectif": "Préparer des données sûres et un environnement stable, pour des résultats auxquels on peut croire."
+    },
+    {
+      "n": 7,
+      "slug": "automatisation",
+      "titre": "Stratégie d'automatisation et pyramide des tests",
+      "objectif": "Décider quoi automatiser, à quel niveau, et garder une suite de tests fiable dans le temps."
+    },
+    {
+      "n": 8,
+      "slug": "ci-cd-et-portes-qualite",
+      "titre": "La qualité dans la CI/CD",
+      "objectif": "Placer les bons contrôles au bon moment et construire une porte qualité que l'équipe respecte."
+    },
+    {
+      "n": 9,
+      "slug": "performance-jmeter",
+      "titre": "Tester la performance avec JMeter",
+      "objectif": "Préparer un tir de charge réaliste, le lancer et lire les résultats sans se tromper."
+    },
+    {
+      "n": 10,
+      "slug": "securite-et-accessibilite",
+      "titre": "Sécurité et accessibilité de base",
+      "objectif": "Intégrer les contrôles de sécurité et d'accessibilité essentiels dans ton travail de tous les jours."
+    },
+    {
+      "n": 11,
+      "slug": "indicateurs-et-livraison",
+      "titre": "Indicateurs et décision de livraison",
+      "objectif": "Choisir quelques indicateurs utiles, éviter les chiffres trompeurs et donner un avis de livraison clair."
+    },
+    {
+      "n": 12,
+      "slug": "devenir-qa-lead",
+      "titre": "Devenir QA Lead : équipe, communication, entretien",
+      "objectif": "Organiser une équipe, faire grandir les personnes, communiquer avec clarté et réussir un entretien."
+    }
+  ]
+}

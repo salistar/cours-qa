@@ -1,0 +1,14 @@
+# À copier dans .gitlab-ci.yml
+stages: [qualite]
+
+porte-qualite:
+  stage: qualite
+  image: python:3.12-slim
+  timeout: 10 minutes
+  script:
+    - sh ci/porte.sh
+  artifacts:
+    when: always
+    paths: [resultats/]
+    reports:
+      junit: resultats/junit.xml

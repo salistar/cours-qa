@@ -1,0 +1,17 @@
+// À copier à la racine du dépôt, sous le nom Jenkinsfile.
+// L'agent doit être sous Linux, avec Python 3 disponible.
+pipeline {
+  agent any
+  options { timeout(time: 10, unit: 'MINUTES') }
+  stages {
+    stage('Porte qualité') {
+      steps { sh 'sh ci/porte.sh' }
+    }
+  }
+  post {
+    always {
+      junit 'resultats/junit.xml'
+      archiveArtifacts artifacts: 'resultats/*', allowEmptyArchive: true
+    }
+  }
+}

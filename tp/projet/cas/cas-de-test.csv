@@ -1,0 +1,5 @@
+﻿id;titre;regle;priorite;methode;chemin;client;cle;corps;statut_attendu;champ;valeur_attendue
+CT-01;Virement simple exécuté;R1;1;POST;/virements;sara;;source=C-100, cible=C-200, montant=50;201;etat;execute
+CT-01;Virement simple exécuté;R1;1;GET;/comptes/C-100;sara;;;200;solde;5950
+CT-02;Montant minimal accepté;R1;2;POST;/virements;sara;;source=C-100, cible=C-200, montant=1;201;;
+CT-03;Montant juste sous le minimum refusé;R1;2;POST;/virements;sara;;source=C-100, cible=C-200, montant=0.99;422;code;montant_hors_limites

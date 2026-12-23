@@ -1,0 +1,30 @@
+﻿id;titre;regle;priorite;methode;chemin;client;cle;corps;statut_attendu;champ;valeur_attendue
+CT-01;Virement simple exécuté;R1;1;POST;/virements;sara;;source=C-100, cible=C-200, montant=50;201;etat;execute
+CT-01;Virement simple exécuté;R1;1;GET;/comptes/C-100;sara;;;200;solde;5950
+CT-02;Montant minimal accepté;R1;2;POST;/virements;sara;;source=C-100, cible=C-200, montant=1;201;;
+CT-03;Montant juste sous le minimum refusé;R1;2;POST;/virements;sara;;source=C-100, cible=C-200, montant=0.99;422;code;montant_hors_limites
+CT-04;Montant maximal accepté;R1;1;POST;/virements;sara;;source=C-100, cible=C-200, montant=5000;201;;
+CT-05;Montant juste au-dessus du maximum refusé;R1;1;POST;/virements;sara;;source=C-100, cible=C-200, montant=5000.01;422;code;montant_hors_limites
+CT-06;Montant à trois décimales refusé;R1;2;POST;/virements;sara;;source=C-100, cible=C-200, montant=10.005;422;code;montant_invalide
+CT-07;Montant négatif refusé;R1;1;POST;/virements;sara;;source=C-100, cible=C-200, montant=-50;422;;
+CT-08;Solde insuffisant refusé sans débit;R2;1;POST;/virements;sara;;source=C-101, cible=C-200, montant=50.01;409;code;solde_insuffisant
+CT-08;Solde insuffisant refusé sans débit;R2;1;GET;/comptes/C-101;sara;;;200;solde;50
+CT-09;Frais nuls à 1000 pile;R3;2;POST;/virements;sara;;source=C-100, cible=C-200, montant=1000;201;frais;0
+CT-10;Frais de 1,50 au-dessus de 1000;R3;2;POST;/virements;sara;;source=C-100, cible=C-200, montant=1000.01;201;frais;1.5
+CT-11;Aucun frais pour une cliente premium;R3;2;POST;/virements;lina;;source=C-300, cible=C-200, montant=2000;201;frais;0
+CT-12;Accès sans jeton refusé;R4;1;GET;/comptes/C-100;;;;401;;
+CT-13;Compte d'une autre personne refusé;R4;1;GET;/comptes/C-200;sara;;;403;code;acces_refuse
+CT-14;Débit du compte d'une autre personne refusé;R4;1;POST;/virements;sara;;source=C-200, cible=C-100, montant=10;403;code;acces_refuse
+CT-15;Même clé rejouée : un seul débit;R5;1;POST;/virements;sara;K1;source=C-100, cible=C-200, montant=50;201;id;V-1
+CT-15;Même clé rejouée : un seul débit;R5;1;POST;/virements;sara;K1;source=C-100, cible=C-200, montant=50;201;id;V-1
+CT-15;Même clé rejouée : un seul débit;R5;1;GET;/comptes/C-100;sara;;;200;solde;5950
+CT-16;Même clé, autre montant : refus;R5;2;POST;/virements;sara;K1;source=C-100, cible=C-200, montant=50;201;;
+CT-16;Même clé, autre montant : refus;R5;2;POST;/virements;sara;K1;source=C-100, cible=C-200, montant=60;409;code;cle_reutilisee
+CT-17;Compte cible inconnu : refus sans débit;R6;1;POST;/virements;sara;;source=C-100, cible=C-999, montant=10;404;code;compte_inconnu
+CT-17;Compte cible inconnu : refus sans débit;R6;1;GET;/comptes/C-100;sara;;;200;solde;6000
+CT-18;JSON illisible : erreur du client;R7;3;POST;/virements;sara;;brut:{oups;400;code;json_invalide
+CT-19;Annulation : montant et frais rendus;R8;1;POST;/virements;sara;;source=C-100, cible=C-200, montant=4000;201;etat;en_attente
+CT-19;Annulation : montant et frais rendus;R8;1;DELETE;/virements/V-1;sara;;;200;etat;annule
+CT-19;Annulation : montant et frais rendus;R8;1;GET;/comptes/C-100;sara;;;200;solde;6000
+CT-20;Virement exécuté : annulation refusée;R8;2;POST;/virements;sara;;source=C-100, cible=C-200, montant=50;201;;
+CT-20;Virement exécuté : annulation refusée;R8;2;DELETE;/virements/V-1;sara;;;409;code;annulation_impossible

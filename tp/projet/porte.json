@@ -1,0 +1,7 @@
+{
+  "resultats": "resultats/resultats.csv",
+  "defauts": "cas/defauts.csv",
+  "cas_minimum": 15,
+  "taux_minimum": 95,
+  "severites_interdites": ["critique", "majeure"]
+}

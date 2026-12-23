@@ -1,0 +1,21 @@
+# À copier dans .github/workflows/qualite.yml
+name: Qualité
+on: [push, pull_request]
+
+jobs:
+  porte-qualite:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+      - name: Jouer les cas puis passer la porte
+        run: sh ci/porte.sh
+      - name: Garder les résultats, même en cas d'échec
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: resultats
+          path: resultats/

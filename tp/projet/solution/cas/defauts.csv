@@ -1,0 +1,9 @@
+﻿id;titre;regle;severite;priorite;etapes;attendu;obtenu;etat
+D-01;Virement : le montant maximal de 5000 est refusé;R1;majeure;2;POST /virements (sara) source=C-100 cible=C-200 montant=5000;201, virement en attente;422 montant_hors_limites;ouvert
+D-02;Virement : un montant à trois décimales est accepté;R1;mineure;3;POST /virements (sara) source=C-100 cible=C-200 montant=10.005;422 montant_invalide;201, montant arrondi à 10.0;ouvert
+D-03;Frais : 1,50 facturé à 1000 pile;R3;majeure;2;POST /virements (sara) source=C-100 cible=C-200 montant=1000;frais = 0;frais = 1.5;ouvert
+D-04;Comptes : une cliente lit le solde d'un autre client;R4;critique;1;GET /comptes/C-200 (sara);403 acces_refuse;200 et le solde de 300;ouvert
+D-05;Virement : la même clé rejouée débite deux fois;R5;critique;1;POST /virements (sara) source=C-100 cible=C-200 montant=50, deux fois avec la clé K1;un seul virement V-1, solde 5950;V-1 et V-2, solde 5900;ouvert
+D-06;Virement : cible inconnue, argent débité et erreur 500;R6;critique;1;POST /virements (sara) source=C-100 cible=C-999 montant=10;404, solde inchangé à 6000;500, solde 5990;ouvert
+D-07;API : un JSON illisible provoque une erreur 500;R7;mineure;3;POST /virements (sara) avec le corps {oups;400 json_invalide;500 erreur_interne;ouvert
+D-08;Annulation : les frais ne sont pas rendus;R8;majeure;2;POST /virements (sara) source=C-100 cible=C-200 montant=4000, puis DELETE /virements/V-1;solde 6000;solde 5998.5;ouvert
