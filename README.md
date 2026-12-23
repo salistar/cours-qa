@@ -10,6 +10,7 @@ Un cours vidéo en français, en 12 modules d'environ 10 minutes, avec un suppor
 - **Suivre le cours en ligne** : https://salistar.com/formation/qa
 - **Support écrit** : [PDF, 22 pages](support/cours-qa.pdf)
 - **Travaux pratiques et corrigés** : [archive ZIP](support/tp-qa.zip) ou dossier [tp](tp)
+- **Vidéos** : 12 modules, 1 h 57 au total, dans la [publication « videos »](../../releases/tag/videos), sous-titres dans [sous-titres](sous-titres)
 
 ## Programme
 

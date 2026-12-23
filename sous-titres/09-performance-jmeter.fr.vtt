@@ -1,0 +1,574 @@
+WEBVTT
+
+00:00:00.600 --> 00:00:04.140
+Ici Idriss Kriouile, Tech Lead Automation et QA.
+
+00:00:04.140 --> 00:00:08.920
+Pour le Groupe Rocher, via VISEO, j'ai travaillé sur des tests de charge avec JMeter,
+
+00:00:08.920 --> 00:00:11.240
+avec plus de trois mille utilisateurs.
+
+00:00:11.240 --> 00:00:13.980
+Dans ce module, je te montre la démarche complète :
+
+00:00:13.980 --> 00:00:16.960
+fixer un objectif, construire une charge crédible,
+
+00:00:16.960 --> 00:00:19.799
+tirer, et surtout lire les résultats correctement.
+
+00:00:20.799 --> 00:00:25.460
+Imagine un pont. Avant de l'ouvrir, on ne se demande pas s'il est solide.
+
+00:00:25.460 --> 00:00:27.740
+On se demande combien de camions il doit porter,
+
+00:00:27.740 --> 00:00:30.519
+et à quelle vitesse. Pour une application,
+
+00:00:30.519 --> 00:00:33.446
+c'est pareil. Quatre questions, à poser au métier.
+
+00:00:34.046 --> 00:00:37.758
+Combien de personnes en même temps, à l'heure la plus chargée ?
+
+00:00:37.758 --> 00:00:41.818
+Regarde les statistiques réelles, pas les rêves du service commercial.
+
+00:00:42.418 --> 00:00:44.880
+Que font-elles ? Sur un site de vente,
+
+00:00:44.880 --> 00:00:47.120
+la plupart regardent, quelques-unes cherchent,
+
+00:00:47.120 --> 00:00:49.540
+et une petite partie achète.
+
+00:00:49.540 --> 00:00:52.406
+Un test où tout le monde achète ne ressemble à rien.
+
+00:00:53.006 --> 00:00:55.060
+Quel temps est acceptable ?
+
+00:00:55.060 --> 00:00:56.208
+Vite n'est pas une réponse.
+
+00:00:56.208 --> 00:01:00.120
+Quatre-vingt-quinze pour cent des pages en moins de deux secondes,
+
+00:01:00.120 --> 00:01:02.383
+voilà un objectif que l'on peut vérifier.
+
+00:01:02.983 --> 00:01:07.340
+Et combien d'erreurs ? Zéro est rarement réaliste sous une forte charge.
+
+00:01:07.340 --> 00:01:10.006
+Moins d'une demande sur cent, par exemple.
+
+00:01:10.006 --> 00:01:11.760
+Écris ces nombres avant le tir.
+
+00:01:11.760 --> 00:01:14.608
+Sinon, chacun lira les résultats à sa façon.
+
+00:01:15.608 --> 00:01:18.280
+On dit souvent test de charge pour tout.
+
+00:01:18.280 --> 00:01:20.700
+En réalité, il existe plusieurs tests,
+
+00:01:20.700 --> 00:01:23.479
+et chacun répond à une question différente.
+
+00:01:24.079 --> 00:01:27.220
+Le test de charge vérifie l'objectif.
+
+00:01:27.220 --> 00:01:29.520
+On monte doucement jusqu'au nombre prévu,
+
+00:01:29.520 --> 00:01:31.941
+puis on reste à ce niveau pendant un moment.
+
+00:01:32.541 --> 00:01:36.360
+Le test de stress continue de monter jusqu'à la rupture.
+
+00:01:36.360 --> 00:01:41.252
+On veut savoir où elle se trouve, et surtout comment le système revient à la normale.
+
+00:01:41.852 --> 00:01:44.860
+Le test de pic imite l'ouverture des soldes,
+
+00:01:44.860 --> 00:01:47.320
+ou la vente de billets d'un grand concert.
+
+00:01:47.320 --> 00:01:49.080
+Tout le monde arrive à la même minute.
+
+00:01:49.080 --> 00:01:51.860
+La question n'est pas seulement de tenir,
+
+00:01:51.860 --> 00:01:56.304
+mais aussi de rester poli : une file d'attente claire vaut mieux qu'une page blanche.
+
+00:01:56.904 --> 00:02:00.540
+L'endurance garde une charge normale pendant des heures.
+
+00:02:00.540 --> 00:02:03.720
+Elle révèle les fuites lentes : une mémoire qui se remplit,
+
+00:02:03.720 --> 00:02:07.040
+un disque qui sature, des connexions jamais refermées.
+
+00:02:07.040 --> 00:02:09.751
+Un tir de dix minutes ne montre rien de tout cela.
+
+00:02:10.751 --> 00:02:14.340
+JMeter est un outil libre, écrit en Java,
+
+00:02:14.340 --> 00:02:15.920
+très utilisé dans les entreprises.
+
+00:02:15.920 --> 00:02:19.760
+Il imite des utilisateurs en envoyant leurs requêtes.
+
+00:02:19.760 --> 00:02:22.320
+Attention, ce n'est pas un navigateur :
+
+00:02:22.320 --> 00:02:23.803
+il ne dessine pas les pages.
+
+00:02:24.403 --> 00:02:26.820
+Tout est rangé dans un plan de test.
+
+00:02:26.820 --> 00:02:30.220
+Dedans, un groupe d'utilisateurs fixe trois réglages :
+
+00:02:30.220 --> 00:02:32.700
+combien ils sont, en combien de temps ils arrivent,
+
+00:02:32.700 --> 00:02:34.479
+et combien de temps ils restent.
+
+00:02:35.079 --> 00:02:37.200
+Les requêtes décrivent ce qu'ils font,
+
+00:02:37.200 --> 00:02:41.800
+étape par étape. Un fichier de données donne à chacun son propre compte.
+
+00:02:41.800 --> 00:02:44.940
+Si tout le monde utilise le même produit et le même compte,
+
+00:02:44.940 --> 00:02:49.092
+le serveur répond de mémoire, et tes résultats seront bien trop beaux.
+
+00:02:49.692 --> 00:02:52.360
+Le temps de réflexion imite une vraie personne,
+
+00:02:52.360 --> 00:02:56.840
+qui lit avant de cliquer. Et les vérifications contrôlent le contenu.
+
+00:02:56.840 --> 00:03:00.180
+Une page d'erreur renvoyée en dix millisecondes est très rapide,
+
+00:03:00.180 --> 00:03:01.952
+et parfaitement inutile.
+
+00:03:02.552 --> 00:03:06.340
+Enfin, un fichier de résultats garde la durée de chaque requête.
+
+00:03:06.340 --> 00:03:08.206
+C'est lui que tu vas analyser.
+
+00:03:09.206 --> 00:03:13.720
+L'interface graphique de JMeter sert à construire et à essayer le plan,
+
+00:03:13.720 --> 00:03:16.260
+avec deux ou trois utilisateurs.
+
+00:03:16.260 --> 00:03:19.260
+Pour le vrai tir, on passe par la ligne de commande.
+
+00:03:19.260 --> 00:03:22.040
+L'interface consomme elle-même beaucoup de ressources,
+
+00:03:22.040 --> 00:03:23.673
+et elle fausserait la mesure.
+
+00:03:24.273 --> 00:03:26.480
+Les options se lisent facilement.
+
+00:03:26.480 --> 00:03:28.700
+La première coupe l'interface.
+
+00:03:28.700 --> 00:03:31.860
+Les suivantes donnent le plan et le fichier de résultats.
+
+00:03:31.860 --> 00:03:35.060
+Les deux dernières fabriquent un rapport sous forme de pages web.
+
+00:03:35.060 --> 00:03:38.835
+Le dossier du rapport doit être vide ou ne pas exister.
+
+00:03:39.435 --> 00:03:42.020
+On peut aussi envoyer une valeur au plan,
+
+00:03:42.020 --> 00:03:44.160
+comme le nombre d'utilisateurs.
+
+00:03:44.160 --> 00:03:47.200
+Le même plan sert alors pour dix utilisateurs le matin,
+
+00:03:47.200 --> 00:03:50.187
+et pour trois cents le soir, sans être modifié.
+
+00:03:51.187 --> 00:03:53.720
+Trois mille utilisateurs, est-ce beaucoup ?
+
+00:03:53.720 --> 00:03:55.260
+Tout dépend de ce qu'ils font.
+
+00:03:55.260 --> 00:03:57.883
+Faisons le calcul ensemble, sur un exemple.
+
+00:03:58.483 --> 00:04:01.392
+Chaque personne attend la page pendant une seconde,
+
+00:04:01.392 --> 00:04:05.419
+puis elle la lit pendant vingt-neuf secondes avant de cliquer à nouveau.
+
+00:04:06.019 --> 00:04:09.353
+Elle demande donc une page toutes les trente secondes.
+
+00:04:09.353 --> 00:04:11.780
+Trois mille personnes divisées par trente,
+
+00:04:11.780 --> 00:04:14.140
+cela donne cent pages par seconde.
+
+00:04:14.140 --> 00:04:16.082
+Voilà la vraie charge du serveur.
+
+00:04:16.682 --> 00:04:19.460
+Maintenant, supprime le temps de réflexion.
+
+00:04:19.460 --> 00:04:22.820
+Chacun redemande une page dès qu'il a reçu la précédente.
+
+00:04:22.820 --> 00:04:26.445
+La même foule envoie jusqu'à trois mille pages par seconde,
+
+00:04:26.445 --> 00:04:30.800
+trente fois plus. Beaucoup de catastrophes annoncées viennent simplement de cet oubli.
+
+00:04:30.800 --> 00:04:34.520
+Cette relation porte un nom, la loi de Little :
+
+00:04:34.520 --> 00:04:39.060
+le nombre d'utilisateurs est égal au débit multiplié par la durée totale,
+
+00:04:39.060 --> 00:04:41.280
+réponse et réflexion comprises.
+
+00:04:41.280 --> 00:04:43.498
+Nous allons nous en servir tout à l'heure.
+
+00:04:44.498 --> 00:04:46.800
+Passons à la lecture des résultats.
+
+00:04:46.800 --> 00:04:49.600
+Voici dix temps de réponse, en millisecondes,
+
+00:04:49.600 --> 00:04:50.961
+dans un exemple préparé.
+
+00:04:51.561 --> 00:04:54.520
+La moyenne vaut six cents millisecondes.
+
+00:04:54.520 --> 00:04:57.980
+Tu pourrais annoncer que chacun attend un peu plus d'une demi-seconde.
+
+00:04:57.980 --> 00:05:01.674
+Regarde pourtant les valeurs : aucune n'est proche de six cents.
+
+00:05:02.274 --> 00:05:04.760
+La médiane, c'est la valeur du milieu.
+
+00:05:04.760 --> 00:05:08.100
+Ici, cent trente. La moitié des gens attend moins.
+
+00:05:08.100 --> 00:05:10.620
+Mais une personne attend plus de quatre secondes,
+
+00:05:10.620 --> 00:05:12.415
+et c'est elle qui appelle le support.
+
+00:05:13.015 --> 00:05:15.920
+Voilà pourquoi on utilise les centiles.
+
+00:05:15.920 --> 00:05:19.740
+Le quatre-vingt-quinzième centile, écrit p quatre-vingt-quinze,
+
+00:05:19.740 --> 00:05:23.640
+donne le temps sous lequel se trouvent quatre-vingt-quinze pour cent des réponses.
+
+00:05:23.640 --> 00:05:26.511
+Il parle des gens qui attendent, au lieu de les cacher.
+
+00:05:27.511 --> 00:05:31.860
+Pour t'entraîner sans rien installer, le cours fournit un mini outil de charge,
+
+00:05:31.860 --> 00:05:35.920
+écrit en Python. Voici un tir réel sur notre API,
+
+00:05:35.920 --> 00:05:38.380
+lancé sur un ordinateur ordinaire.
+
+00:05:38.380 --> 00:05:40.434
+Tes valeurs seront un peu différentes.
+
+00:05:41.034 --> 00:05:44.780
+Avec un utilisateur, dix-huit demandes par seconde.
+
+00:05:44.780 --> 00:05:48.224
+Avec quatre, soixante-dix, et le temps de réponse n'a pas bougé.
+
+00:05:48.224 --> 00:05:52.955
+Quatre fois plus de monde, presque quatre fois plus de travail. Tout va bien.
+
+00:05:53.555 --> 00:05:56.900
+Avec vingt utilisateurs, le débit atteint soixante-dix-huit,
+
+00:05:56.900 --> 00:05:59.080
+et il ne monte presque plus.
+
+00:05:59.080 --> 00:06:02.420
+En revanche, le temps de réponse est multiplié par quatre.
+
+00:06:02.420 --> 00:06:03.980
+Les demandes font la queue.
+
+00:06:03.980 --> 00:06:08.174
+Aucune erreur, aucun plantage, et pourtant la limite est atteinte.
+
+00:06:09.174 --> 00:06:13.340
+Interprétons ce résultat. Entre quatre et vingt utilisateurs,
+
+00:06:13.340 --> 00:06:17.420
+le débit ne bouge presque plus, et l'attente est multipliée par quatre.
+
+00:06:17.420 --> 00:06:20.100
+Le réseau est coupé ? Une ressource est saturée,
+
+00:06:20.100 --> 00:06:21.600
+et les demandes attendent ?
+
+00:06:21.600 --> 00:06:23.273
+Ou l'outil est trop rapide ?
+
+00:06:23.873 --> 00:06:26.720
+Pense à un supermarché avec quatre caisses.
+
+00:06:26.720 --> 00:06:28.955
+Que se passe-t-il quand vingt clients arrivent ?
+
+00:06:35.555 --> 00:06:38.320
+C'est la réponse B. Les caisses travaillent toutes,
+
+00:06:38.320 --> 00:06:41.640
+donc le nombre de clients servis à la minute ne monte plus.
+
+00:06:41.640 --> 00:06:44.320
+Seule la file s'allonge. Dans notre API,
+
+00:06:44.320 --> 00:06:47.100
+la base accepte exactement quatre lectures à la fois,
+
+00:06:47.100 --> 00:06:49.060
+et je l'ai programmée ainsi.
+
+00:06:49.060 --> 00:06:50.940
+Un réseau coupé donnerait des erreurs.
+
+00:06:50.940 --> 00:06:53.423
+Et l'outil ne fait qu'attendre les réponses.
+
+00:06:54.423 --> 00:06:57.920
+Tu as trouvé une limite. Comment découvrir sa cause ?
+
+00:06:57.920 --> 00:07:01.180
+On parle de goulot d'étranglement, comme dans une bouteille :
+
+00:07:01.180 --> 00:07:03.643
+la partie la plus étroite décide du débit.
+
+00:07:04.243 --> 00:07:07.160
+Pendant le tir, quelqu'un regarde le serveur :
+
+00:07:07.160 --> 00:07:10.220
+processeur, mémoire, disque, base de données.
+
+00:07:10.220 --> 00:07:12.480
+Sans ces mesures, tu sais que c'est lent,
+
+00:07:12.480 --> 00:07:13.707
+mais tu ne sais pas pourquoi.
+
+00:07:14.307 --> 00:07:16.460
+Cherche la première ressource pleine.
+
+00:07:16.460 --> 00:07:19.980
+Si le processeur est tranquille alors que tout attend,
+
+00:07:19.980 --> 00:07:22.240
+regarde du côté des connexions à la base,
+
+00:07:22.240 --> 00:07:24.136
+ou d'un service extérieur.
+
+00:07:24.736 --> 00:07:29.540
+Modifie un seul réglage. Si tu en changes trois et que cela va mieux,
+
+00:07:29.540 --> 00:07:31.420
+tu ne sauras pas lequel a servi.
+
+00:07:31.420 --> 00:07:33.627
+Peut-être même que l'un des trois ralentit.
+
+00:07:34.227 --> 00:07:37.340
+Et rejoue le même tir, avec les mêmes données.
+
+00:07:37.340 --> 00:07:39.780
+Une amélioration se prouve par comparaison,
+
+00:07:39.780 --> 00:07:40.958
+pas par une impression.
+
+00:07:41.958 --> 00:07:44.060
+Quatre erreurs reviennent sans cesse.
+
+00:07:44.060 --> 00:07:46.556
+La dernière peut même t'attirer de gros ennuis.
+
+00:07:47.156 --> 00:07:50.860
+La machine qui envoie la charge s'essouffle avant le serveur.
+
+00:07:50.860 --> 00:07:53.480
+Surveille-la aussi. Pour de grands tirs,
+
+00:07:53.480 --> 00:07:56.487
+on répartit les utilisateurs sur plusieurs machines.
+
+00:07:57.087 --> 00:07:59.200
+Le contenu n'est pas vérifié.
+
+00:07:59.200 --> 00:08:03.420
+Tous les temps sont excellents, parce que le serveur renvoie la même page d'erreur à
+
+00:08:03.420 --> 00:08:04.117
+tout le monde.
+
+00:08:04.717 --> 00:08:07.560
+La recette est beaucoup plus petite que la production.
+
+00:08:07.560 --> 00:08:11.580
+Le résultat reste utile pour comparer deux versions.
+
+00:08:11.580 --> 00:08:15.874
+Mais il ne te permet pas de promettre un nombre d'utilisateurs en production.
+
+00:08:16.474 --> 00:08:21.520
+Et l'autorisation. Envoyer une charge vers un système sans accord écrit peut le faire
+
+00:08:21.520 --> 00:08:24.167
+tomber, et cela ressemble à une attaque.
+
+00:08:24.167 --> 00:08:26.320
+Préviens les équipes, fixe un horaire,
+
+00:08:26.320 --> 00:08:29.074
+et garde un moyen d'arrêter tout de suite.
+
+00:08:30.074 --> 00:08:32.920
+Un petit calcul, comme avant un vrai projet.
+
+00:08:32.920 --> 00:08:34.720
+On veut mille huit cents commandes par heure.
+
+00:08:34.720 --> 00:08:37.160
+Chaque commande demande six pages.
+
+00:08:37.160 --> 00:08:40.420
+Pour chaque page, il faut compter huit dixièmes de seconde de réponse,
+
+00:08:40.420 --> 00:08:43.280
+et neuf secondes et deux dixièmes de lecture.
+
+00:08:43.280 --> 00:08:46.204
+Combien d'utilisateurs dois-tu simuler en même temps ?
+
+00:08:46.804 --> 00:08:49.380
+Commence par le nombre de pages par seconde.
+
+00:08:49.380 --> 00:08:52.013
+Mets la vidéo en pause, et prends une feuille.
+
+00:08:57.013 --> 00:08:59.397
+La réponse surprend souvent. Déroulons-la.
+
+00:08:59.997 --> 00:09:02.300
+Mille huit cents commandes de six pages,
+
+00:09:02.300 --> 00:09:04.647
+cela fait dix mille huit cents pages par heure.
+
+00:09:05.247 --> 00:09:08.180
+Une heure contient trois mille six cents secondes.
+
+00:09:08.180 --> 00:09:10.468
+On arrive donc à trois pages par seconde.
+
+00:09:11.068 --> 00:09:14.760
+Chaque utilisateur demande une page toutes les dix secondes.
+
+00:09:14.760 --> 00:09:18.079
+Il en faut donc trente pour obtenir trois pages par seconde.
+
+00:09:18.079 --> 00:09:19.880
+Trente, et pas mille huit cents.
+
+00:09:19.880 --> 00:09:22.240
+Voilà pourquoi on calcule avant de tirer.
+
+00:09:22.240 --> 00:09:24.940
+Si l'on ajoute les visiteurs qui n'achètent pas,
+
+00:09:24.940 --> 00:09:27.503
+il faudra bien sûr en prévoir davantage.
+
+00:09:28.503 --> 00:09:32.560
+Pas de tir sans objectif. Écris le nombre d'utilisateurs,
+
+00:09:32.560 --> 00:09:34.696
+le temps acceptable et le taux d'erreurs.
+
+00:09:35.296 --> 00:09:39.566
+Imite de vraies personnes, avec des données variées et un temps de réflexion.
+
+00:09:40.166 --> 00:09:43.980
+Regarde les centiles, le débit et les erreurs ensemble.
+
+00:09:43.980 --> 00:09:46.105
+La moyenne seule cache ceux qui souffrent.
+
+00:09:46.705 --> 00:09:49.800
+Ton application est juste, et elle est rapide.
+
+00:09:49.800 --> 00:09:52.900
+Est-elle sûre ? Et tout le monde peut-il l'utiliser,
+
+00:09:52.900 --> 00:09:55.040
+même sans souris ou sans voir l'écran ?
+
+00:09:55.040 --> 00:09:56.870
+C'est le programme du prochain module.

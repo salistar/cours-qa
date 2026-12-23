@@ -1,0 +1,538 @@
+WEBVTT
+
+00:00:00.600 --> 00:00:04.300
+Ici Idriss Kriouile, Tech Lead Automation et QA.
+
+00:00:04.300 --> 00:00:06.200
+Deux sujets font souvent peur aux testeurs,
+
+00:00:06.200 --> 00:00:08.860
+et finissent repoussés à la dernière semaine :
+
+00:00:08.860 --> 00:00:11.040
+la sécurité et l'accessibilité.
+
+00:00:11.040 --> 00:00:15.200
+Pourtant, tu peux déjà trouver beaucoup de problèmes avec des gestes simples.
+
+00:00:15.200 --> 00:00:18.999
+Ce module te donne ces gestes, et aussi les limites à ne pas dépasser.
+
+00:00:19.999 --> 00:00:22.020
+Pourquoi réunir ces deux sujets ?
+
+00:00:22.020 --> 00:00:24.035
+Parce qu'ils parlent tous les deux d'une porte.
+
+00:00:24.635 --> 00:00:28.220
+La sécurité se demande qui peut entrer sans y être invité.
+
+00:00:28.220 --> 00:00:32.420
+On imagine une personne curieuse, ou franchement malveillante,
+
+00:00:32.420 --> 00:00:34.998
+qui n'utilise pas l'application comme prévu.
+
+00:00:35.598 --> 00:00:38.420
+L'accessibilité se demande qui reste dehors,
+
+00:00:38.420 --> 00:00:41.700
+alors qu'il est invité. Une personne aveugle,
+
+00:00:41.700 --> 00:00:43.860
+une personne qui n'utilise pas de souris,
+
+00:00:43.860 --> 00:00:47.807
+ou simplement quelqu'un en plein soleil avec un écran illisible.
+
+00:00:48.407 --> 00:00:52.620
+Dans les deux cas, l'équipe a imaginé un seul type d'utilisateur :
+
+00:00:52.620 --> 00:00:56.618
+quelqu'un comme elle. Ton rôle est d'inviter les autres dans la discussion.
+
+00:00:57.618 --> 00:01:00.559
+Commençons par la règle la plus importante.
+
+00:01:00.559 --> 00:01:05.000
+Tester la sécurité d'un système sans autorisation est interdit,
+
+00:01:05.000 --> 00:01:06.909
+même avec de bonnes intentions.
+
+00:01:07.509 --> 00:01:11.800
+Tu testes donc uniquement un système dont ton équipe est responsable,
+
+00:01:11.800 --> 00:01:14.440
+ou pour lequel tu as reçu un accord.
+
+00:01:14.440 --> 00:01:16.837
+La curiosité n'est pas une autorisation.
+
+00:01:17.437 --> 00:01:19.440
+Pour tout ce qui ressemble à une attaque,
+
+00:01:19.440 --> 00:01:23.140
+comme un balayage automatique, il faut un accord écrit.
+
+00:01:23.140 --> 00:01:25.360
+Il précise ce que tu as le droit de toucher,
+
+00:01:25.360 --> 00:01:26.534
+et à quelles dates.
+
+00:01:27.134 --> 00:01:30.460
+Si tu découvres que tu peux lire les données d'un client,
+
+00:01:30.460 --> 00:01:32.800
+arrête-toi. Une seule preuve suffit.
+
+00:01:32.800 --> 00:01:34.965
+N'en télécharge pas mille pour impressionner.
+
+00:01:35.565 --> 00:01:39.160
+Et signale la faille en privé, à la bonne personne.
+
+00:01:39.160 --> 00:01:41.800
+Pas dans le canal général de l'entreprise.
+
+00:01:41.800 --> 00:01:45.537
+Une faille publiée avant sa correction est un cadeau pour les attaquants.
+
+00:01:46.537 --> 00:01:50.400
+Voici le test de sécurité le plus rentable du métier.
+
+00:01:50.400 --> 00:01:54.264
+Il ne demande aucun outil spécial, seulement deux comptes d'essai.
+
+00:01:54.864 --> 00:01:57.500
+Sara lit son propre compte : c'est permis.
+
+00:01:57.500 --> 00:02:00.260
+Un visiteur sans jeton essaie la même adresse :
+
+00:02:00.260 --> 00:02:04.022
+c'est refusé. Jusqu'ici, presque toutes les équipes y pensent.
+
+00:02:04.622 --> 00:02:09.220
+Maintenant, Sara reste connectée, et elle change simplement le numéro du compte dans
+
+00:02:09.220 --> 00:02:11.860
+l'adresse. Elle demande celui d'Omar.
+
+00:02:11.860 --> 00:02:14.760
+On attend un refus. Dans notre API école,
+
+00:02:14.760 --> 00:02:17.817
+elle obtient le solde. Tu l'as vu dès le premier module.
+
+00:02:18.417 --> 00:02:21.700
+Ce problème s'appelle un contrôle d'accès défaillant.
+
+00:02:21.700 --> 00:02:24.520
+Il occupe la première place du Top dix de l'OWASP,
+
+00:02:24.520 --> 00:02:26.936
+dans son édition deux mille vingt-cinq.
+
+00:02:26.936 --> 00:02:31.620
+L'OWASP est une organisation de référence qui classe les grands risques des applications
+
+00:02:31.620 --> 00:02:35.749
+web. Fais ce test pour chaque adresse qui contient un numéro.
+
+00:02:36.749 --> 00:02:40.400
+Voici six contrôles que tu peux ajouter dès demain à tes tests,
+
+00:02:40.400 --> 00:02:42.345
+sur un système autorisé.
+
+00:02:42.945 --> 00:02:45.100
+Les droits, nous venons de les voir.
+
+00:02:45.100 --> 00:02:50.060
+Pour la session, déconnecte-toi, puis utilise le bouton retour du navigateur.
+
+00:02:50.060 --> 00:02:52.880
+Les données privées ne doivent plus être accessibles.
+
+00:02:52.880 --> 00:02:55.419
+C'est important sur un ordinateur partagé.
+
+00:02:56.019 --> 00:02:58.620
+Entre dix fois un mauvais mot de passe.
+
+00:02:58.620 --> 00:03:01.040
+L'application doit ralentir ou bloquer,
+
+00:03:01.040 --> 00:03:03.820
+sinon un programme peut en essayer des milliers.
+
+00:03:03.820 --> 00:03:07.073
+Et le message ne doit pas révéler si le compte existe.
+
+00:03:07.073 --> 00:03:09.536
+Identifiants incorrects suffit largement.
+
+00:03:10.136 --> 00:03:14.900
+Écris du texte contenant des balises, celles que les pages web utilisent.
+
+00:03:14.900 --> 00:03:18.000
+L'application doit l'afficher comme du simple texte.
+
+00:03:18.000 --> 00:03:22.988
+Si elle l'exécute, un attaquant peut glisser son propre programme dans la page des autres.
+
+00:03:23.588 --> 00:03:26.680
+Enfin, regarde dans les journaux de l'application.
+
+00:03:26.680 --> 00:03:30.388
+Aucun mot de passe et aucun numéro de carte ne doit s'y trouver.
+
+00:03:31.388 --> 00:03:33.840
+Tes contrôles à la main ne suffisent pas.
+
+00:03:33.840 --> 00:03:36.140
+La chaîne automatique peut en faire d'autres,
+
+00:03:36.140 --> 00:03:37.330
+à chaque version.
+
+00:03:37.930 --> 00:03:41.880
+Un outil lit le code et signale les constructions dangereuses.
+
+00:03:41.880 --> 00:03:45.386
+On parle d'analyse statique, car le programme n'est pas lancé.
+
+00:03:45.986 --> 00:03:49.320
+Un autre regarde les bibliothèques utilisées.
+
+00:03:49.320 --> 00:03:53.300
+Une application moderne contient beaucoup de code écrit par d'autres.
+
+00:03:53.300 --> 00:03:55.960
+Si l'une de ces briques possède une faille connue,
+
+00:03:55.960 --> 00:03:57.225
+il faut la mettre à jour.
+
+00:03:57.825 --> 00:04:02.360
+En recette, un outil peut explorer l'application en marche et chercher des faiblesses
+
+00:04:02.360 --> 00:04:04.773
+classiques. Toujours avec un accord.
+
+00:04:05.373 --> 00:04:10.460
+Et pour les systèmes sensibles, on fait appel à un expert en tests d'intrusion.
+
+00:04:10.460 --> 00:04:13.580
+Tu ne le remplaces pas. Mais grâce à ton travail,
+
+00:04:13.580 --> 00:04:16.080
+il passera son temps sur les problèmes difficiles,
+
+00:04:16.080 --> 00:04:17.738
+et pas sur les évidences.
+
+00:04:18.738 --> 00:04:20.840
+Un mot sur nos propres erreurs.
+
+00:04:20.840 --> 00:04:23.586
+Les tests aussi peuvent ouvrir une porte aux attaquants.
+
+00:04:24.186 --> 00:04:27.640
+N'écris jamais un vrai mot de passe dans un test.
+
+00:04:27.640 --> 00:04:30.761
+Le code est copié sur tous les ordinateurs de l'équipe,
+
+00:04:30.761 --> 00:04:32.684
+et parfois publié par accident.
+
+00:04:33.284 --> 00:04:36.860
+Les outils de CI possèdent un coffre pour les secrets.
+
+00:04:36.860 --> 00:04:39.800
+Le test demande la valeur au moment de l'exécution,
+
+00:04:39.800 --> 00:04:41.928
+et elle n'apparaît pas dans le code.
+
+00:04:42.528 --> 00:04:46.180
+Donne à tes comptes de test uniquement les droits nécessaires.
+
+00:04:46.180 --> 00:04:50.240
+Un compte de test administrateur, avec un mot de passe facile,
+
+00:04:50.240 --> 00:04:51.397
+est une invitation.
+
+00:04:51.997 --> 00:04:54.540
+Et si un secret est parti dans le dépôt,
+
+00:04:54.540 --> 00:04:56.200
+le supprimer ne suffit pas.
+
+00:04:56.200 --> 00:04:58.940
+L'historique le garde. Il faut le désactiver,
+
+00:04:58.940 --> 00:05:02.100
+puis en créer un nouveau. Préviens l'équipe tout de suite,
+
+00:05:02.100 --> 00:05:03.775
+sans chercher un coupable.
+
+00:05:04.775 --> 00:05:07.720
+Une page de connexion affiche ce message :
+
+00:05:07.720 --> 00:05:10.400
+ce compte existe, mais le mot de passe est faux.
+
+00:05:10.400 --> 00:05:12.480
+Où est le problème ? Il est trop long ?
+
+00:05:12.480 --> 00:05:15.020
+Il confirme à un attaquant que le compte existe ?
+
+00:05:15.020 --> 00:05:18.378
+Ou il n'y a aucun problème, puisqu'il aide l'utilisateur ?
+
+00:05:18.978 --> 00:05:22.594
+Imagine un programme qui essaie un million d'adresses, une par une.
+
+00:05:29.193 --> 00:05:33.000
+C'est la réponse B. Le programme obtient la liste des comptes réels,
+
+00:05:33.000 --> 00:05:35.740
+et il peut ensuite se concentrer sur eux.
+
+00:05:35.740 --> 00:05:41.180
+La réponse C n'est pas absurde : il y a bien un équilibre à trouver entre aide et protection.
+
+00:05:41.180 --> 00:05:45.100
+Un message neutre, avec un lien vers la récupération du mot de passe,
+
+00:05:45.100 --> 00:05:46.483
+répond aux deux besoins.
+
+00:05:47.483 --> 00:05:49.820
+Passons à l'autre côté de la porte.
+
+00:05:49.820 --> 00:05:53.440
+L'accessibilité permet à chacun d'utiliser un service :
+
+00:05:53.440 --> 00:05:56.505
+le percevoir, le comprendre, et agir dessus.
+
+00:05:57.105 --> 00:05:59.660
+Elle aide les personnes en situation de handicap,
+
+00:05:59.660 --> 00:06:03.240
+et beaucoup d'autres. Celui qui a un bras dans le plâtre,
+
+00:06:03.240 --> 00:06:07.460
+celle qui porte un enfant, ou toi, avec un vieux téléphone au soleil.
+
+00:06:07.460 --> 00:06:11.140
+Il existe des règles internationales, appelées WCAG,
+
+00:06:11.140 --> 00:06:14.360
+et une méthode de contrôle française, le RGAA.
+
+00:06:14.360 --> 00:06:19.896
+En Europe, une loi s'applique à de nombreux produits et services depuis juin deux mille vingt-cinq.
+
+00:06:20.896 --> 00:06:25.240
+Voici mon test préféré, car il change le regard en deux minutes.
+
+00:06:25.240 --> 00:06:27.440
+Ouvre un site que tu utilises souvent,
+
+00:06:27.440 --> 00:06:31.120
+puis éloigne ta souris. Avance avec la touche tabulation,
+
+00:06:31.120 --> 00:06:34.723
+reviens avec majuscule et tabulation, et valide avec entrée.
+
+00:06:35.323 --> 00:06:39.460
+Essaie d'atteindre une action utile, comme une recherche ou un achat.
+
+00:06:39.460 --> 00:06:41.238
+Note l'endroit où tu te perds.
+
+00:06:41.238 --> 00:06:43.405
+Mets la vidéo en pause, et lance-toi.
+
+00:06:48.405 --> 00:06:50.200
+Alors, jusqu'où es-tu allé ?
+
+00:06:50.200 --> 00:06:52.131
+Voici les quatre problèmes les plus courants.
+
+00:06:52.731 --> 00:06:58.380
+Tu ne sais plus où tu es. L'élément actif devrait être entouré d'un cadre bien visible.
+
+00:06:58.380 --> 00:07:00.649
+Certains sites le suppriment pour faire joli.
+
+00:07:01.249 --> 00:07:04.960
+L'ordre n'a aucun sens. Tu passes du menu au pied de page,
+
+00:07:04.960 --> 00:07:06.379
+puis tu reviens au milieu.
+
+00:07:06.979 --> 00:07:10.560
+Une fenêtre s'ouvre, et la touche échap ne la ferme pas.
+
+00:07:10.560 --> 00:07:13.633
+Pour une personne sans souris, la visite s'arrête ici.
+
+00:07:14.233 --> 00:07:17.980
+Un élément ressemble à un bouton, mais le clavier l'ignore.
+
+00:07:17.980 --> 00:07:20.120
+Techniquement, ce n'est pas un vrai bouton.
+
+00:07:20.120 --> 00:07:23.000
+C'est un défaut comme un autre : il se décrit,
+
+00:07:23.000 --> 00:07:24.981
+il se corrige et il se reteste.
+
+00:07:25.981 --> 00:07:28.180
+Comment signaler un tel problème ?
+
+00:07:28.180 --> 00:07:29.786
+Exactement comme les autres.
+
+00:07:30.386 --> 00:07:34.040
+Dire que le site n'est pas accessible ne mène à rien.
+
+00:07:34.040 --> 00:07:36.120
+Le développeur ne sait pas par où commencer,
+
+00:07:36.120 --> 00:07:38.563
+et le ticket dormira pendant des mois.
+
+00:07:39.163 --> 00:07:41.360
+Décris plutôt un fait précis.
+
+00:07:41.360 --> 00:07:43.940
+Le bouton payer est ignoré par le clavier.
+
+00:07:43.940 --> 00:07:47.160
+Puis l'impact : sans souris, personne ne peut acheter.
+
+00:07:47.160 --> 00:07:50.440
+Écrit ainsi, ce n'est plus un petit détail de confort.
+
+00:07:50.440 --> 00:07:53.925
+C'est un parcours vital bloqué, donc une sévérité haute.
+
+00:07:54.925 --> 00:07:58.180
+Regardons un exemple dans le code d'une page.
+
+00:07:58.180 --> 00:08:01.000
+Une personne aveugle utilise un lecteur d'écran,
+
+00:08:01.000 --> 00:08:03.504
+un logiciel qui lit la page à voix haute.
+
+00:08:04.104 --> 00:08:06.900
+Le premier champ contient seulement un texte gris,
+
+00:08:06.900 --> 00:08:09.640
+qui disparaît dès que l'on commence à écrire.
+
+00:08:09.640 --> 00:08:12.100
+Selon les outils, il sera mal annoncé,
+
+00:08:12.100 --> 00:08:17.393
+ou pas du tout. Et même une personne qui voit très bien peut oublier ce qu'elle devait saisir.
+
+00:08:17.993 --> 00:08:20.320
+Le second possède une vraie étiquette,
+
+00:08:20.320 --> 00:08:22.640
+reliée au champ. Elle est toujours visible,
+
+00:08:22.640 --> 00:08:27.180
+et le logiciel la lit. En plus, cliquer sur l'étiquette active le champ,
+
+00:08:27.180 --> 00:08:28.889
+ce qui aide sur un téléphone.
+
+00:08:29.489 --> 00:08:31.520
+L'aide est reliée elle aussi.
+
+00:08:31.520 --> 00:08:34.280
+La personne entend la règle avant de se tromper.
+
+00:08:34.280 --> 00:08:36.580
+Ce petit changement ne coûte presque rien,
+
+00:08:36.580 --> 00:08:38.257
+si l'on y pense dès le début.
+
+00:08:39.257 --> 00:08:41.160
+Peut-on automatiser tout cela ?
+
+00:08:41.160 --> 00:08:45.680
+En partie. Des outils gratuits analysent une page en quelques secondes,
+
+00:08:45.680 --> 00:08:48.183
+et on peut les brancher dans la chaîne de CI.
+
+00:08:48.783 --> 00:08:52.740
+Un outil voit qu'une image possède un texte de remplacement.
+
+00:08:52.740 --> 00:08:55.700
+Il ne voit pas que ce texte dit image numéro trois,
+
+00:08:55.700 --> 00:08:57.063
+ce qui n'aide personne.
+
+00:08:57.663 --> 00:09:00.140
+Il mesure le contraste entre deux couleurs,
+
+00:09:00.140 --> 00:09:02.640
+et il repère un champ sans étiquette.
+
+00:09:02.640 --> 00:09:06.098
+Ce sont des vérifications précieuses, et il ne se lasse pas.
+
+00:09:06.698 --> 00:09:11.240
+En revanche, il ne parcourt pas l'application au clavier comme une vraie personne.
+
+00:09:11.240 --> 00:09:15.500
+Un score de cent sur cent ne prouve donc pas que ton site est accessible.
+
+00:09:15.500 --> 00:09:18.320
+L'outil nettoie le terrain, l'humain fait le chemin.
+
+00:09:18.320 --> 00:09:21.778
+Et si tu le peux, invite des personnes concernées à essayer.
+
+00:09:22.778 --> 00:09:25.940
+La sécurité commence par le respect du cadre.
+
+00:09:25.940 --> 00:09:28.157
+Sans autorisation, on ne teste pas.
+
+00:09:28.757 --> 00:09:33.493
+Avec deux comptes d'essai, tu peux déjà trouver le défaut de sécurité le plus courant
+
+00:09:33.493 --> 00:09:35.696
+: lire les données de quelqu'un d'autre.
+
+00:09:36.296 --> 00:09:42.141
+Avec un clavier et deux minutes, tu sais si une personne sans souris peut utiliser ton application.
+
+00:09:42.741 --> 00:09:45.660
+Tu sais maintenant tester sous tous les angles.
+
+00:09:45.660 --> 00:09:48.440
+Il reste à répondre à la question que tout le monde attend :
+
+00:09:48.440 --> 00:09:53.012
+peut-on livrer ? Le prochain module parle d'indicateurs et de décision.

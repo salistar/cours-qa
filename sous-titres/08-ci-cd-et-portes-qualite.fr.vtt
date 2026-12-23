@@ -1,0 +1,547 @@
+WEBVTT
+
+00:00:00.600 --> 00:00:04.160
+Ici Idriss Kriouile, Tech Lead Automation et QA.
+
+00:00:04.160 --> 00:00:06.487
+J'ai intégré des tests dans Jenkins et dans GitLab CI.
+
+00:00:06.487 --> 00:00:11.400
+Retiens cette idée : un test que l'on doit penser à lancer est un test que l'on finira
+
+00:00:11.400 --> 00:00:16.640
+par oublier. Dans ce module, tu vas apprendre à brancher tes tests sur une chaîne automatique,
+
+00:00:16.640 --> 00:00:18.656
+avec une porte qui sait dire non.
+
+00:00:19.656 --> 00:00:21.412
+Deux sigles, une seule idée.
+
+00:00:21.412 --> 00:00:24.140
+CI veut dire intégration continue.
+
+00:00:24.140 --> 00:00:26.340
+Dès qu'un développeur envoie son code,
+
+00:00:26.340 --> 00:00:30.679
+une machine le construit et le teste, sans que personne n'appuie sur un bouton.
+
+00:00:31.279 --> 00:00:35.300
+CD veut dire livraison continue, ou déploiement continu.
+
+00:00:35.300 --> 00:00:37.460
+La même machine prépare la mise en production,
+
+00:00:37.460 --> 00:00:41.920
+et parfois elle la fait. Imagine un tapis roulant dans une usine.
+
+00:00:41.920 --> 00:00:44.140
+Chaque pièce passe devant les mêmes contrôles,
+
+00:00:44.140 --> 00:00:47.711
+dans le même ordre. Une pièce abîmée ne va pas plus loin.
+
+00:00:48.711 --> 00:00:51.260
+Suivons un changement le long de cette chaîne.
+
+00:00:51.260 --> 00:00:54.281
+Le principe est simple : du plus rapide au plus lent.
+
+00:00:54.881 --> 00:00:58.880
+Le code arrive. En quelques minutes, on vérifie sa forme,
+
+00:00:58.880 --> 00:01:02.120
+les tests unitaires et les bibliothèques dangereuses.
+
+00:01:02.120 --> 00:01:06.436
+Si cela échoue, le développeur le sait avant même d'avoir changé de sujet.
+
+00:01:07.036 --> 00:01:09.820
+Ensuite, on construit l'application une seule fois,
+
+00:01:09.820 --> 00:01:11.920
+et on l'installe en recette.
+
+00:01:11.920 --> 00:01:13.940
+C'est ce même paquet qui ira en production,
+
+00:01:13.940 --> 00:01:15.612
+sans être reconstruit.
+
+00:01:16.212 --> 00:01:19.760
+Puis viennent les tests d'API et quelques parcours par l'écran.
+
+00:01:19.760 --> 00:01:22.624
+Ils prennent plus de temps, mais ils voient plus large.
+
+00:01:23.224 --> 00:01:26.140
+Et voici la porte. Elle regarde les résultats,
+
+00:01:26.140 --> 00:01:28.320
+et elle répond par oui ou par non.
+
+00:01:28.320 --> 00:01:30.500
+Si c'est non, on revient au code.
+
+00:01:30.500 --> 00:01:33.220
+Pas de discussion à dix-huit heures un vendredi :
+
+00:01:33.220 --> 00:01:34.940
+la règle a été décidée avant.
+
+00:01:35.940 --> 00:01:38.180
+Tout lancer tout le temps serait trop long.
+
+00:01:38.180 --> 00:01:40.555
+On répartit donc les contrôles dans la journée.
+
+00:01:41.155 --> 00:01:44.260
+À chaque changement, uniquement du rapide et du fiable.
+
+00:01:44.260 --> 00:01:47.640
+Après l'installation, la santé de l'application,
+
+00:01:47.640 --> 00:01:49.580
+l'API et les parcours vitaux.
+
+00:01:49.580 --> 00:01:52.090
+Ces deux lignes bloquent la suite en cas d'échec.
+
+00:01:52.690 --> 00:01:54.660
+La nuit, la machine a le temps.
+
+00:01:54.660 --> 00:01:56.600
+On lance la régression complète.
+
+00:01:56.600 --> 00:01:58.940
+Le matin, quelqu'un trie les échecs.
+
+00:01:58.940 --> 00:02:01.040
+Écris un prénom à côté de cette tâche,
+
+00:02:01.040 --> 00:02:02.920
+sinon personne ne la fera.
+
+00:02:02.920 --> 00:02:05.120
+Et fais tourner ce rôle chaque semaine,
+
+00:02:05.120 --> 00:02:09.571
+développeurs compris : on écrit de meilleurs tests quand on a dû lire leurs échecs.
+
+00:02:10.171 --> 00:02:14.400
+La charge et la sécurité approfondie passent avant les versions importantes.
+
+00:02:14.400 --> 00:02:19.401
+Et après la mise en production, un contrôle rapide confirme que tout va bien.
+
+00:02:19.401 --> 00:02:22.480
+S'il échoue, on revient à la version précédente,
+
+00:02:22.480 --> 00:02:24.523
+sans attendre de comprendre pourquoi.
+
+00:02:25.523 --> 00:02:28.800
+La porte qualité transforme une opinion en règle.
+
+00:02:28.800 --> 00:02:31.020
+Avant, on demandait : tu le sens bien ?
+
+00:02:31.020 --> 00:02:33.842
+Maintenant, on demande : les seuils sont-ils atteints ?
+
+00:02:34.442 --> 00:02:36.460
+Une bonne porte a trois qualités.
+
+00:02:36.460 --> 00:02:40.040
+Elle est claire, donc on comprend tout de suite pourquoi elle bloque.
+
+00:02:40.040 --> 00:02:43.420
+Elle est fiable, donc elle ne bloque jamais par hasard.
+
+00:02:43.420 --> 00:02:45.924
+Et elle est courte : quatre ou cinq règles,
+
+00:02:45.924 --> 00:02:50.260
+pas trente. Une porte qui se trompe souvent finit toujours par être désactivée,
+
+00:02:50.260 --> 00:02:51.889
+un jour de grande urgence.
+
+00:02:52.889 --> 00:02:56.960
+Construisons la nôtre. Les règles sont rangées dans un petit fichier,
+
+00:02:56.960 --> 00:03:01.837
+séparé du programme. Ainsi, un Product Owner peut les lire et les discuter.
+
+00:03:02.437 --> 00:03:05.320
+La porte lit deux sources : les résultats des tests,
+
+00:03:05.320 --> 00:03:07.220
+et la liste des défauts connus.
+
+00:03:07.220 --> 00:03:10.223
+L'une sans l'autre donnerait une image incomplète.
+
+00:03:10.823 --> 00:03:12.420
+Au moins quinze cas joués.
+
+00:03:12.420 --> 00:03:15.780
+Cette règle paraît étrange, mais elle est essentielle.
+
+00:03:15.780 --> 00:03:20.294
+Sans elle, il suffirait de ne lancer aucun test pour n'avoir aucun échec.
+
+00:03:20.894 --> 00:03:23.680
+Un taux de réussite d'au moins quatre-vingt-quinze pour cent,
+
+00:03:23.680 --> 00:03:27.220
+et aucun défaut critique ou majeur encore ouvert.
+
+00:03:27.220 --> 00:03:29.380
+Le programme ajoute une dernière règle,
+
+00:03:29.380 --> 00:03:32.828
+non négociable : aucun échec de priorité un.
+
+00:03:33.828 --> 00:03:36.840
+Lançons-la sur notre API, avec ses huit défauts.
+
+00:03:36.840 --> 00:03:38.401
+Voici le résultat obtenu.
+
+00:03:39.001 --> 00:03:43.280
+Une ligne par règle, avec la valeur mesurée et la valeur attendue.
+
+00:03:43.280 --> 00:03:44.960
+Vingt cas joués, c'est bon.
+
+00:03:44.960 --> 00:03:47.260
+Mais cinquante-cinq pour cent de réussite,
+
+00:03:47.260 --> 00:03:50.280
+cinq échecs prioritaires et six défauts graves.
+
+00:03:50.280 --> 00:03:53.399
+Personne n'a besoin d'ouvrir un rapport pour comprendre.
+
+00:03:53.999 --> 00:03:57.300
+Le verdict est non. Et regarde la dernière ligne,
+
+00:03:57.300 --> 00:03:59.958
+le nombre un. C'est le code de sortie du programme.
+
+00:03:59.958 --> 00:04:04.460
+Zéro veut dire que tout va bien, tout autre nombre veut dire échec.
+
+00:04:04.460 --> 00:04:08.079
+C'est ce petit nombre que la chaîne automatique regarde pour s'arrêter.
+
+00:04:09.079 --> 00:04:12.200
+Branchons maintenant cette porte sur un outil de CI.
+
+00:04:12.200 --> 00:04:14.380
+Commençons par GitHub Actions.
+
+00:04:14.380 --> 00:04:16.420
+Les réglages s'écrivent dans un fichier,
+
+00:04:16.420 --> 00:04:17.964
+rangé avec le code.
+
+00:04:18.564 --> 00:04:21.660
+La première ligne dit quand lancer : à chaque envoi de code,
+
+00:04:21.660 --> 00:04:23.780
+et à chaque demande de fusion.
+
+00:04:23.780 --> 00:04:28.220
+Ensuite, on choisit une machine, et on fixe une durée maximale de dix minutes.
+
+00:04:28.220 --> 00:04:32.915
+Sans elle, un test bloqué pourrait occuper la machine pendant des heures.
+
+00:04:33.515 --> 00:04:37.060
+Les étapes : récupérer le code, installer Python,
+
+00:04:37.060 --> 00:04:40.620
+puis lancer un script. Ce script démarre l'API,
+
+00:04:40.620 --> 00:04:42.480
+joue les cas et passe la porte.
+
+00:04:42.480 --> 00:04:45.760
+Garder la logique dans un script permet de la rejouer chez soi,
+
+00:04:45.760 --> 00:04:47.071
+sans attendre la CI.
+
+00:04:47.671 --> 00:04:50.360
+La dernière étape garde les résultats,
+
+00:04:50.360 --> 00:04:54.373
+même quand tout a échoué. C'est justement dans ce cas que tu en auras besoin.
+
+00:04:55.373 --> 00:04:58.440
+Ton entreprise utilise peut-être un autre outil.
+
+00:04:58.440 --> 00:05:01.360
+Aucune inquiétude, les idées sont les mêmes.
+
+00:05:01.360 --> 00:05:03.759
+Les trois fichiers sont fournis avec le cours.
+
+00:05:04.359 --> 00:05:08.540
+GitHub Actions et GitLab CI fonctionnent avec un fichier de réglages,
+
+00:05:08.540 --> 00:05:10.740
+dans un format appelé YAML.
+
+00:05:10.740 --> 00:05:13.240
+Attention aux espaces en début de ligne,
+
+00:05:13.240 --> 00:05:18.080
+ils ont un sens. GitLab sait aussi afficher tes résultats dans la demande de fusion,
+
+00:05:18.080 --> 00:05:21.365
+si tu lui donnes un rapport au format JUnit.
+
+00:05:21.965 --> 00:05:26.460
+Jenkins est plus ancien et très répandu dans les grandes entreprises.
+
+00:05:26.460 --> 00:05:29.500
+Il utilise un fichier appelé Jenkinsfile.
+
+00:05:29.500 --> 00:05:31.960
+L'équipe héberge elle-même ses machines,
+
+00:05:31.960 --> 00:05:35.190
+ce qui donne beaucoup de liberté, et aussi plus d'entretien.
+
+00:05:35.790 --> 00:05:38.640
+Dans les trois cas, tu retrouves les mêmes questions :
+
+00:05:38.640 --> 00:05:41.280
+quand lancer, sur quelle machine, quelle commande,
+
+00:05:41.280 --> 00:05:42.426
+et quoi conserver.
+
+00:05:43.426 --> 00:05:46.440
+Une question tirée d'une situation très classique.
+
+00:05:46.440 --> 00:05:48.420
+Une porte exige zéro échec.
+
+00:05:48.420 --> 00:05:51.340
+Un matin, elle est verte. Mais en regardant bien,
+
+00:05:51.340 --> 00:05:54.060
+aucun test n'a été lancé. Que faut-il ajouter ?
+
+00:05:54.060 --> 00:05:57.740
+Un nombre minimum de cas, un taux de réussite de cent pour cent,
+
+00:05:57.740 --> 00:05:59.624
+ou une relance automatique ?
+
+00:06:00.224 --> 00:06:03.840
+Pense à ce que vaut le nombre d'échecs quand il n'y a aucun test.
+
+00:06:10.440 --> 00:06:14.280
+C'est la réponse A. Il faut vérifier que les tests ont vraiment tourné.
+
+00:06:14.280 --> 00:06:17.240
+Un taux de réussite ne protège pas forcément :
+
+00:06:17.240 --> 00:06:20.960
+selon le calcul, zéro sur zéro peut passer pour parfait.
+
+00:06:20.960 --> 00:06:23.500
+Et une relance rejouerait le même vide.
+
+00:06:23.500 --> 00:06:25.445
+Méfie-toi toujours du vert trop rapide.
+
+00:06:26.445 --> 00:06:28.440
+La porte ne voit pas tout.
+
+00:06:28.440 --> 00:06:32.720
+Même avec d'excellents tests, la production réserve des surprises.
+
+00:06:32.720 --> 00:06:35.232
+On peut donc livrer de façon progressive.
+
+00:06:35.832 --> 00:06:38.980
+Au lieu de donner la nouvelle version à tout le monde,
+
+00:06:38.980 --> 00:06:41.460
+on l'offre d'abord à une petite partie des clients,
+
+00:06:41.460 --> 00:06:43.160
+par exemple cinq pour cent.
+
+00:06:43.160 --> 00:06:45.940
+On appelle cela un déploiement canari,
+
+00:06:45.940 --> 00:06:48.876
+en souvenir des canaris qui prévenaient les mineurs du danger.
+
+00:06:49.476 --> 00:06:51.700
+On surveille ensuite quelques mesures :
+
+00:06:51.700 --> 00:06:54.620
+les erreurs, les temps de réponse, les paiements refusés.
+
+00:06:54.620 --> 00:06:56.420
+Tout va bien ? On ouvre à tous.
+
+00:06:56.420 --> 00:06:58.920
+Les erreurs montent ? On revient en arrière.
+
+00:06:58.920 --> 00:07:00.740
+Les seuils sont fixés avant, à froid.
+
+00:07:00.740 --> 00:07:04.460
+Et le retour arrière doit avoir été essayé en recette.
+
+00:07:04.460 --> 00:07:07.718
+Un parachute que l'on n'a jamais ouvert n'est qu'un sac à dos.
+
+00:07:08.718 --> 00:07:12.220
+Une chaîne qui dure cinquante minutes n'est plus une aide.
+
+00:07:12.220 --> 00:07:15.280
+Les développeurs envoient leur code, partent faire autre chose,
+
+00:07:15.280 --> 00:07:19.423
+et oublient. Vise un premier retour en dix ou quinze minutes. Comment ?
+
+00:07:20.023 --> 00:07:24.700
+D'abord, mesure. Presque toujours, une ou deux étapes prennent la moitié du temps.
+
+00:07:24.700 --> 00:07:26.706
+Inutile d'optimiser les autres.
+
+00:07:27.306 --> 00:07:29.200
+Cherche ensuite les doublons.
+
+00:07:29.200 --> 00:07:31.860
+Une règle vérifiée par un test unitaire,
+
+00:07:31.860 --> 00:07:34.254
+par l'API et par l'écran est payée trois fois.
+
+00:07:34.854 --> 00:07:39.380
+Lance en parallèle. Quatre groupes de cinq minutes valent mieux qu'une file de vingt
+
+00:07:39.380 --> 00:07:43.180
+minutes. C'est possible seulement si tes données sont isolées,
+
+00:07:43.180 --> 00:07:44.053
+comme nous l'avons vu.
+
+00:07:44.653 --> 00:07:47.020
+Garde en mémoire ce qui ne change pas,
+
+00:07:47.020 --> 00:07:49.040
+comme les bibliothèques téléchargées.
+
+00:07:49.040 --> 00:07:50.519
+On appelle cela un cache.
+
+00:07:51.119 --> 00:07:54.260
+Et déplace la régression complète vers la nuit.
+
+00:07:54.260 --> 00:07:57.021
+Puis vérifie que tu trouves toujours autant de défauts.
+
+00:07:57.021 --> 00:08:00.368
+Aller vite en ne contrôlant plus rien n'est pas un progrès.
+
+00:08:01.368 --> 00:08:03.740
+Mets-toi à la place du responsable.
+
+00:08:03.740 --> 00:08:07.540
+Ton équipe possède trois cents tests, dont vingt sont instables.
+
+00:08:07.540 --> 00:08:09.320
+La chaîne est rouge un jour sur deux.
+
+00:08:09.320 --> 00:08:12.980
+Et la direction te demande une porte bloquante pour lundi.
+
+00:08:12.980 --> 00:08:13.808
+Que réponds-tu ?
+
+00:08:14.408 --> 00:08:17.120
+Cherche une réponse qui dit oui à l'objectif,
+
+00:08:17.120 --> 00:08:19.380
+sans détruire la confiance de l'équipe.
+
+00:08:19.380 --> 00:08:21.035
+Mets la vidéo en pause.
+
+00:08:26.035 --> 00:08:28.020
+Je réponds oui, mais par étapes.
+
+00:08:28.020 --> 00:08:30.299
+Une porte se gagne, elle ne se décrète pas.
+
+00:08:30.899 --> 00:08:34.480
+Dès lundi, trente tests stables, sur les parcours vitaux,
+
+00:08:34.480 --> 00:08:37.660
+deviennent bloquants. Tous les autres continuent de tourner,
+
+00:08:37.660 --> 00:08:39.860
+mais ils envoient seulement une alerte.
+
+00:08:39.860 --> 00:08:43.378
+La direction a sa porte, et l'équipe peut encore travailler.
+
+00:08:43.978 --> 00:08:46.700
+Les vingt tests instables sont mis à l'écart,
+
+00:08:46.700 --> 00:08:49.380
+chacun avec un responsable et une date.
+
+00:08:49.380 --> 00:08:51.848
+On les répare un par un, ou on les supprime.
+
+00:08:52.448 --> 00:08:56.680
+Chaque semaine, on fait entrer dans la porte les tests qui sont restés fiables.
+
+00:08:56.680 --> 00:08:59.380
+En deux mois, elle peut couvrir l'essentiel,
+
+00:08:59.380 --> 00:09:01.820
+et tout le monde lui fait confiance.
+
+00:09:01.820 --> 00:09:05.082
+Un test gagne le droit de bloquer en prouvant qu'il ne ment pas.
+
+00:09:06.082 --> 00:09:10.635
+Dans une chaîne, on place les contrôles rapides au début et les plus lents à la fin.
+
+00:09:11.235 --> 00:09:14.920
+Une porte qualité repose sur quelques règles que tout le monde comprend,
+
+00:09:14.920 --> 00:09:17.170
+et elle ne bloque jamais par hasard.
+
+00:09:17.770 --> 00:09:21.977
+Un résultat vert ne vaut que si les tests ont vraiment été lancés. Compte-les.
+
+00:09:22.577 --> 00:09:25.280
+Ton application fait maintenant ce qu'elle doit faire,
+
+00:09:25.280 --> 00:09:29.960
+à chaque version. Mais le fait-elle encore quand trois mille personnes arrivent en même
+
+00:09:29.960 --> 00:09:32.320
+temps ? C'est la question du prochain module,
+
+00:09:32.320 --> 00:09:34.435
+consacré à la performance.

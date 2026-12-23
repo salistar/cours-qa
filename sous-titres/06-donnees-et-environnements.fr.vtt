@@ -1,0 +1,538 @@
+WEBVTT
+
+00:00:00.600 --> 00:00:04.280
+Ici Idriss Kriouile, Tech Lead Automation et QA.
+
+00:00:04.280 --> 00:00:08.520
+Un test peut être parfaitement écrit et donner quand même un résultat faux.
+
+00:00:08.520 --> 00:00:12.380
+La cause ? De mauvaises données, ou un environnement en désordre.
+
+00:00:12.380 --> 00:00:16.385
+Dans ce module, tu vas apprendre à préparer la scène avant le spectacle.
+
+00:00:17.385 --> 00:00:21.140
+Commençons par quatre situations que beaucoup d'équipes connaissent.
+
+00:00:21.140 --> 00:00:23.028
+Aucune ne vient d'un défaut du produit.
+
+00:00:23.628 --> 00:00:26.460
+Le test passe le matin et échoue l'après-midi.
+
+00:00:26.460 --> 00:00:29.980
+Entre les deux, quelqu'un a vidé le compte utilisé.
+
+00:00:29.980 --> 00:00:32.291
+Tu vas chercher un défaut qui n'existe pas.
+
+00:00:32.891 --> 00:00:36.020
+Deux testeurs travaillent sur le même client fictif.
+
+00:00:36.020 --> 00:00:38.580
+L'un change l'adresse, l'autre la vérifie.
+
+00:00:38.580 --> 00:00:40.761
+Chacun pense que l'application est folle.
+
+00:00:41.361 --> 00:00:44.940
+La version installée est celle de la semaine dernière.
+
+00:00:44.940 --> 00:00:48.064
+Tu passes deux heures à décrire des défauts déjà corrigés.
+
+00:00:48.664 --> 00:00:51.960
+Et la pire : un message de test part vers un vrai client,
+
+00:00:51.960 --> 00:00:54.220
+parce que la base contenait de vraies adresses.
+
+00:00:54.220 --> 00:00:57.719
+Là, ce n'est plus une perte de temps, c'est un incident.
+
+00:00:58.719 --> 00:01:02.660
+Un environnement, c'est un endroit où l'application est installée,
+
+00:01:02.660 --> 00:01:05.240
+avec sa configuration et ses données.
+
+00:01:05.240 --> 00:01:08.556
+Une version traverse en général plusieurs environnements.
+
+00:01:09.156 --> 00:01:11.600
+Elle naît sur le poste du développeur.
+
+00:01:11.600 --> 00:01:16.094
+Puis elle rejoint l'intégration, où l'on rassemble le travail de tout le monde.
+
+00:01:16.094 --> 00:01:18.251
+C'est souvent agité, et c'est normal.
+
+00:01:18.851 --> 00:01:23.440
+Ensuite vient la recette. Elle doit ressembler à la production autant que possible.
+
+00:01:23.440 --> 00:01:26.300
+C'est là que l'on joue les tests importants.
+
+00:01:26.300 --> 00:01:28.660
+Les services extérieurs, comme une banque,
+
+00:01:28.660 --> 00:01:30.025
+y sont souvent simulés.
+
+00:01:30.625 --> 00:01:33.500
+Enfin la production, avec les vrais clients.
+
+00:01:33.500 --> 00:01:35.620
+On y fait seulement des contrôles sans danger,
+
+00:01:35.620 --> 00:01:36.917
+prévus à l'avance.
+
+00:01:37.517 --> 00:01:42.860
+Le point essentiel : c'est exactement le même programme qui avance d'une case à l'autre.
+
+00:01:42.860 --> 00:01:45.100
+Seule la configuration change.
+
+00:01:45.100 --> 00:01:47.940
+Si l'on reconstruit l'application à chaque étape,
+
+00:01:47.940 --> 00:01:49.899
+on ne livre pas ce que l'on a testé.
+
+00:01:50.899 --> 00:01:55.060
+Avant de lancer cent tests, prends une minute pour contrôler la scène.
+
+00:01:55.060 --> 00:01:57.880
+Cinq vérifications, faciles à automatiser.
+
+00:01:58.480 --> 00:02:02.980
+La version. Une application sérieuse affiche son numéro quelque part.
+
+00:02:02.980 --> 00:02:05.700
+S'il n'est pas visible, demande qu'on l'ajoute.
+
+00:02:05.700 --> 00:02:08.265
+C'est un petit travail qui fait gagner des heures.
+
+00:02:08.865 --> 00:02:13.100
+Une réponse simple. Notre API école possède une adresse de santé.
+
+00:02:13.100 --> 00:02:15.982
+Si elle ne répond pas, inutile d'aller plus loin.
+
+00:02:16.582 --> 00:02:19.420
+Les dépendances. L'application peut répondre,
+
+00:02:19.420 --> 00:02:23.284
+alors que la base de données ou le service de paiement est arrêté.
+
+00:02:23.884 --> 00:02:26.580
+Les données. Le compte de Sara existe-t-il,
+
+00:02:26.580 --> 00:02:31.658
+avec le bon solde ? Sinon, tous les tests qui l'utilisent vont échouer d'un seul coup.
+
+00:02:32.258 --> 00:02:37.120
+L'heure, enfin. Une horloge décalée fait expirer des jetons et fausse les dates.
+
+00:02:37.120 --> 00:02:40.065
+Quand tout échoue sans raison apparente, pense à elle.
+
+00:02:41.065 --> 00:02:42.440
+D'où viennent les données ?
+
+00:02:42.440 --> 00:02:45.000
+Il existe quatre grandes façons de les obtenir.
+
+00:02:45.000 --> 00:02:46.540
+Souvent, on les combine.
+
+00:02:47.140 --> 00:02:49.940
+Ma préférée : chaque test crée les siennes.
+
+00:02:49.940 --> 00:02:52.660
+Il ouvre un compte tout neuf, avec un nom unique,
+
+00:02:52.660 --> 00:02:54.940
+il fait son travail, et il nettoie.
+
+00:02:54.940 --> 00:02:56.580
+Personne ne peut le gêner.
+
+00:02:56.580 --> 00:03:00.286
+Il faut simplement une adresse d'API ou un script pour créer vite.
+
+00:03:00.886 --> 00:03:05.480
+Les données inventées par un programme remplissent une base avec des milliers de clients
+
+00:03:05.480 --> 00:03:09.840
+imaginaires. C'est idéal pour tester une recherche ou des temps de réponse.
+
+00:03:09.840 --> 00:03:13.382
+Mais la vraie vie est plus tordue que notre imagination.
+
+00:03:13.982 --> 00:03:15.880
+La copie masquée part de la production,
+
+00:03:15.880 --> 00:03:18.760
+et on y remplace les noms, les adresses,
+
+00:03:18.760 --> 00:03:23.260
+les numéros. C'est réaliste, mais dangereux si le masquage est incomplet.
+
+00:03:23.260 --> 00:03:25.155
+Elle demande un contrôle strict.
+
+00:03:25.755 --> 00:03:28.840
+Le jeu de référence est un petit ensemble connu,
+
+00:03:28.840 --> 00:03:31.040
+que l'on restaure avant chaque campagne.
+
+00:03:31.040 --> 00:03:33.660
+C'est exactement ce que fait notre API école,
+
+00:03:33.660 --> 00:03:35.483
+avec ses quatre comptes.
+
+00:03:36.483 --> 00:03:41.658
+Insistons sur l'isolement, car c'est la source la plus fréquente de tests qui échouent au hasard.
+
+00:03:42.258 --> 00:03:46.360
+Imagine une seule brosse à dents pour toute une colonie de vacances.
+
+00:03:46.360 --> 00:03:48.600
+Voilà ce qu'est un compte partagé.
+
+00:03:48.600 --> 00:03:52.680
+Le premier test vire de l'argent, le deuxième trouve un solde inattendu,
+
+00:03:52.680 --> 00:03:55.780
+et il échoue. Lancé seul, il passe.
+
+00:03:55.780 --> 00:03:56.572
+Tu deviens fou.
+
+00:03:57.172 --> 00:04:00.280
+Avec des données isolées, chacun a la sienne.
+
+00:04:00.280 --> 00:04:02.460
+Tu peux lancer dix tests en même temps,
+
+00:04:02.460 --> 00:04:03.780
+dans n'importe quel ordre.
+
+00:04:03.780 --> 00:04:07.960
+Quand un test échoue, tu sais que la cause est à l'intérieur de son histoire,
+
+00:04:07.960 --> 00:04:09.749
+et pas dans celle du voisin.
+
+00:04:10.749 --> 00:04:14.320
+Voici une petite fonction qui fabrique un client unique.
+
+00:04:14.320 --> 00:04:17.986
+Elle est courte, et tu peux la reprendre dans presque tous tes projets.
+
+00:04:18.586 --> 00:04:22.920
+À chaque appel, elle tire une suite de lettres et de chiffres au hasard.
+
+00:04:22.920 --> 00:04:26.007
+Deux tests lancés au même instant n'auront pas le même nom.
+
+00:04:26.607 --> 00:04:28.860
+Le nom commence par le mot test.
+
+00:04:28.860 --> 00:04:31.480
+Si une donnée reste dans la base par accident,
+
+00:04:31.480 --> 00:04:35.054
+tout le monde voit d'où elle vient, et on peut la supprimer sans crainte.
+
+00:04:35.654 --> 00:04:39.840
+Regarde l'adresse e-mail. Elle se termine par point test.
+
+00:04:39.840 --> 00:04:42.440
+Cette terminaison est réservée aux essais :
+
+00:04:42.440 --> 00:04:45.300
+aucun vrai message ne pourra jamais y arriver.
+
+00:04:45.300 --> 00:04:48.460
+N'invente jamais une adresse chez un vrai fournisseur,
+
+00:04:48.460 --> 00:04:50.094
+elle appartient peut-être à quelqu'un.
+
+00:04:51.094 --> 00:04:53.620
+Un nom comme Jean Dupont passe partout.
+
+00:04:53.620 --> 00:04:56.480
+C'est justement pour cela qu'il est un mauvais testeur.
+
+00:04:56.480 --> 00:04:58.169
+Voici des données plus méchantes.
+
+00:04:58.769 --> 00:05:02.040
+Essaie un prénom accentué, un nom composé,
+
+00:05:02.040 --> 00:05:06.980
+une apostrophe. Beaucoup d'applications affichent encore des signes étranges à la place
+
+00:05:06.980 --> 00:05:08.067
+d'un simple accent.
+
+00:05:08.667 --> 00:05:12.780
+Essaie un nom de soixante lettres, puis un nom d'une seule lettre.
+
+00:05:12.780 --> 00:05:15.300
+Le premier casse souvent la mise en page,
+
+00:05:15.300 --> 00:05:20.689
+le second est parfois refusé, alors qu'il existe vraiment des personnes avec un nom très court.
+
+00:05:21.289 --> 00:05:24.020
+Pour les dates, pense au vingt-neuf février,
+
+00:05:24.020 --> 00:05:26.820
+au dernier jour de l'année et à la nuit du changement d'heure.
+
+00:05:26.820 --> 00:05:29.460
+Un virement programmé à deux heures trente,
+
+00:05:29.460 --> 00:05:32.111
+cette nuit-là, peut partir deux fois, ou jamais.
+
+00:05:32.711 --> 00:05:36.640
+Et les quantités. Une liste vide doit afficher un message clair,
+
+00:05:36.640 --> 00:05:41.240
+pas une page blanche. Une liste de dix mille lignes doit rester utilisable.
+
+00:05:41.240 --> 00:05:43.040
+Entre les deux, presque tout fonctionne,
+
+00:05:43.040 --> 00:05:44.427
+et on n'apprend rien.
+
+00:05:45.427 --> 00:05:48.580
+Parlons maintenant de la loi, et du respect des gens.
+
+00:05:48.580 --> 00:05:53.060
+En Europe, le règlement sur les données personnelles s'appelle le RGPD.
+
+00:05:53.060 --> 00:05:54.772
+Il s'applique aussi aux tests.
+
+00:05:55.372 --> 00:05:58.640
+Première règle : n'utiliser que le nécessaire.
+
+00:05:58.640 --> 00:06:03.510
+Pour tester un calcul de frais, tu n'as besoin ni d'une date de naissance ni d'une adresse.
+
+00:06:04.111 --> 00:06:08.640
+Deuxième règle : ne jamais copier la production telle quelle en recette.
+
+00:06:08.640 --> 00:06:12.738
+La recette est moins protégée, et beaucoup plus de personnes y ont accès.
+
+00:06:13.338 --> 00:06:15.500
+Troisième règle, pour le paiement.
+
+00:06:15.500 --> 00:06:18.680
+Les prestataires fournissent des numéros de carte d'essai.
+
+00:06:18.680 --> 00:06:21.980
+Ils simulent un succès, un refus, une carte expirée.
+
+00:06:21.980 --> 00:06:24.989
+Une vraie carte n'a rien à faire dans un test.
+
+00:06:25.589 --> 00:06:29.140
+Dernière règle : attention aux copies que tu oublies.
+
+00:06:29.140 --> 00:06:32.500
+Un tableur sur ton bureau, une capture dans un ticket,
+
+00:06:32.500 --> 00:06:35.020
+un message dans la discussion de l'équipe.
+
+00:06:35.020 --> 00:06:36.579
+Les données y vivent des années.
+
+00:06:37.579 --> 00:06:41.300
+Question piège. Une équipe remplace chaque nom de client par un numéro,
+
+00:06:41.300 --> 00:06:44.760
+et elle garde la table qui permet de retrouver qui est qui.
+
+00:06:44.760 --> 00:06:46.560
+Les données sont-elles anonymes ?
+
+00:06:46.560 --> 00:06:48.180
+Oui, car les noms ont disparu ?
+
+00:06:48.180 --> 00:06:51.132
+Non ? Ou oui, si la table est rangée ailleurs ?
+
+00:06:51.732 --> 00:06:54.880
+Demande-toi simplement si quelqu'un, quelque part,
+
+00:06:54.880 --> 00:06:56.669
+peut encore retrouver la personne.
+
+00:07:03.269 --> 00:07:05.780
+C'est la réponse B. Tant qu'un lien existe,
+
+00:07:05.780 --> 00:07:08.000
+ce sont encore des données personnelles.
+
+00:07:08.000 --> 00:07:09.940
+On parle de pseudonymisation.
+
+00:07:09.940 --> 00:07:13.260
+C'est une bonne protection, mais la loi continue de s'appliquer,
+
+00:07:13.260 --> 00:07:15.560
+même si la table est rangée dans un autre dossier.
+
+00:07:15.560 --> 00:07:18.660
+L'anonymisation, elle, est définitive :
+
+00:07:18.660 --> 00:07:20.791
+plus personne ne peut revenir en arrière.
+
+00:07:21.791 --> 00:07:24.440
+Ton application dépend d'une banque.
+
+00:07:24.440 --> 00:07:27.580
+Peux-tu demander à la banque de tomber en panne mardi à dix heures,
+
+00:07:27.580 --> 00:07:31.389
+pour ton test ? Non. Alors tu la remplaces par une doublure.
+
+00:07:31.989 --> 00:07:34.980
+Le faux service écoute à la même place que le vrai,
+
+00:07:34.980 --> 00:07:37.540
+et il répond comme on le lui demande.
+
+00:07:37.540 --> 00:07:39.790
+L'application ne voit pas la différence.
+
+00:07:40.390 --> 00:07:43.680
+Tu choisis alors le scénario : une réponse normale,
+
+00:07:43.680 --> 00:07:47.200
+une réponse qui met trente secondes, ou aucune réponse.
+
+00:07:47.200 --> 00:07:49.500
+Tu testes enfin les situations les plus rares,
+
+00:07:49.500 --> 00:07:51.851
+quand tu veux, et autant de fois que tu veux.
+
+00:07:52.452 --> 00:07:54.700
+Un avertissement, tout de même.
+
+00:07:54.700 --> 00:07:57.220
+La doublure répète ce que tu lui as appris.
+
+00:07:57.220 --> 00:08:00.820
+Si le vrai service change, elle continue de te rassurer.
+
+00:08:00.820 --> 00:08:04.678
+Il faut donc garder quelques contrôles réguliers avec le vrai service.
+
+00:08:05.678 --> 00:08:09.420
+Voici un cas d'école, à résoudre comme un responsable.
+
+00:08:09.420 --> 00:08:12.740
+L'environnement de recette tombe en panne deux jours par semaine.
+
+00:08:12.740 --> 00:08:14.740
+Quatre testeurs se partagent dix comptes.
+
+00:08:14.740 --> 00:08:17.740
+Et personne ne sait quelle version est installée.
+
+00:08:17.740 --> 00:08:19.520
+Tu peux lancer trois actions.
+
+00:08:19.520 --> 00:08:21.279
+Lesquelles, et dans quel ordre ?
+
+00:08:21.879 --> 00:08:26.518
+Pense à ce qui est rapide, et à ce qui permettra de convaincre ta direction.
+
+00:08:26.518 --> 00:08:27.903
+Mets la vidéo en pause.
+
+00:08:32.903 --> 00:08:36.460
+Voici ma proposition. Elle commence par le plus rapide.
+
+00:08:37.060 --> 00:08:41.394
+Cette semaine, on affiche la version et on ajoute un contrôle de santé.
+
+00:08:41.394 --> 00:08:44.260
+S'il échoue, aucun test ne démarre.
+
+00:08:44.260 --> 00:08:46.692
+On arrête immédiatement de chercher de faux défauts.
+
+00:08:47.292 --> 00:08:50.680
+La semaine suivante, chacun reçoit ses propres comptes,
+
+00:08:50.680 --> 00:08:52.480
+avec son prénom dans le nom.
+
+00:08:52.480 --> 00:08:55.198
+Plus tard, un script les créera à la demande.
+
+00:08:55.798 --> 00:08:58.445
+Et dès aujourd'hui, on note les heures perdues.
+
+00:08:58.445 --> 00:09:03.260
+Quatre personnes bloquées deux jours, cela fait huit journées de travail par semaine.
+
+00:09:03.260 --> 00:09:06.080
+Quand tu présentes ce nombre, tu ne te plains plus.
+
+00:09:06.080 --> 00:09:09.160
+Tu montres un coût, et tu proposes une solution.
+
+00:09:09.160 --> 00:09:12.175
+Remarque que je n'ai pas commencé par acheter un nouvel outil.
+
+00:09:13.175 --> 00:09:16.680
+Un test vaut ce que valent ses données et son environnement.
+
+00:09:16.680 --> 00:09:19.052
+Contrôle la scène avant d'accuser le produit.
+
+00:09:19.652 --> 00:09:21.800
+Laisse chaque test créer ses propres données,
+
+00:09:21.800 --> 00:09:24.627
+avec un nom unique et facile à reconnaître.
+
+00:09:25.227 --> 00:09:28.400
+Ne joue jamais avec des données de vraies personnes.
+
+00:09:28.400 --> 00:09:30.960
+Des données inventées font presque toujours l'affaire.
+
+00:09:31.560 --> 00:09:35.440
+Tu as maintenant de bons cas, de bonnes données et une scène propre.
+
+00:09:35.440 --> 00:09:37.520
+Tu peux passer à la vitesse supérieure :
+
+00:09:37.520 --> 00:09:40.080
+l'automatisation. C'est le prochain module,
+
+00:09:40.080 --> 00:09:42.965
+et il va t'éviter quelques erreurs coûteuses.

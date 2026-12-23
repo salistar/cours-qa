@@ -1,0 +1,574 @@
+WEBVTT
+
+00:00:00.600 --> 00:00:04.360
+Ici Idriss Kriouile, Tech Lead Automation et QA.
+
+00:00:04.360 --> 00:00:06.520
+Voici le dernier module de ce cours.
+
+00:00:06.520 --> 00:00:10.060
+J'ai encadré huit ingénieurs et formé plus de vingt collègues.
+
+00:00:10.060 --> 00:00:13.700
+Ce passage de la technique à l'équipe demande de nouveaux réflexes.
+
+00:00:13.700 --> 00:00:17.311
+Nous allons les voir ensemble, puis nous préparerons ton entretien.
+
+00:00:18.311 --> 00:00:23.000
+Devenir Lead, ce n'est pas être le meilleur testeur avec un titre en plus.
+
+00:00:23.000 --> 00:00:24.728
+Le travail change de nature.
+
+00:00:25.328 --> 00:00:27.220
+Avant, ta réussite dépend de toi.
+
+00:00:27.220 --> 00:00:30.060
+Tu trouves des défauts, tu finis tes tâches,
+
+00:00:30.060 --> 00:00:32.780
+tu maîtrises ton outil. C'est confortable,
+
+00:00:32.780 --> 00:00:34.923
+car tu vois ton résultat chaque soir.
+
+00:00:35.523 --> 00:00:38.080
+Après, ta réussite passe par les autres.
+
+00:00:38.080 --> 00:00:40.780
+Si tu fais tout toi-même parce que cela va plus vite,
+
+00:00:40.780 --> 00:00:44.220
+l'équipe ne grandit pas, et tu deviens le goulot d'étranglement.
+
+00:00:44.220 --> 00:00:47.340
+Oui, le même que dans le module sur la performance.
+
+00:00:47.340 --> 00:00:48.980
+Ta nouvelle question du matin devient :
+
+00:00:48.980 --> 00:00:51.480
+qui est bloqué, et comment puis-je l'aider ?
+
+00:00:52.480 --> 00:00:55.060
+Tu vas jouer sur quatre terrains en même temps.
+
+00:00:55.060 --> 00:00:56.369
+Tu en connais déjà trois.
+
+00:00:56.969 --> 00:01:01.263
+La stratégie et les risques, tu les as vus aux modules deux et quatre.
+
+00:01:01.263 --> 00:01:03.480
+L'avis de livraison, au module onze.
+
+00:01:03.480 --> 00:01:05.919
+C'est le début et la fin de ton travail.
+
+00:01:06.519 --> 00:01:09.480
+Les moyens, ce sont les outils, les environnements,
+
+00:01:09.480 --> 00:01:13.260
+les données et le budget. Tu ne les construis plus toujours toi-même,
+
+00:01:13.260 --> 00:01:15.459
+mais tu t'assures que l'équipe les possède.
+
+00:01:16.059 --> 00:01:18.460
+Et l'équipe. C'est le terrain le plus nouveau,
+
+00:01:18.460 --> 00:01:20.820
+celui où l'on fait le plus d'erreurs au début.
+
+00:01:20.820 --> 00:01:21.880
+Commençons par lui.
+
+00:01:22.880 --> 00:01:25.860
+Prenons une équipe fictive de quatre personnes.
+
+00:01:25.860 --> 00:01:28.860
+On note chaque compétence de zéro, je ne connais pas,
+
+00:01:28.860 --> 00:01:30.925
+à trois, je peux former les autres.
+
+00:01:30.925 --> 00:01:34.020
+Fais remplir ce tableau par les personnes elles-mêmes,
+
+00:01:34.020 --> 00:01:35.123
+puis discutez-en.
+
+00:01:35.722 --> 00:01:39.400
+Regarde la dernière ligne et la dernière colonne.
+
+00:01:39.400 --> 00:01:42.040
+David est le seul à connaître la performance.
+
+00:01:42.040 --> 00:01:44.640
+S'il tombe malade la semaine du grand tir,
+
+00:01:44.640 --> 00:01:46.380
+tu n'as aucun plan de secours.
+
+00:01:46.380 --> 00:01:47.993
+C'est un vrai risque de projet.
+
+00:01:48.593 --> 00:01:52.700
+Amine peut former Carla sur l'API, elle a déjà de bonnes bases.
+
+00:01:52.700 --> 00:01:55.566
+En deux mois, ils seront deux à maîtriser ce sujet.
+
+00:01:56.166 --> 00:01:59.300
+Et pour la performance, on crée un binôme avec David,
+
+00:01:59.300 --> 00:02:03.000
+sur une vraie tâche. Demande aussi qui en a envie.
+
+00:02:03.000 --> 00:02:05.320
+Ce tableau ne sert pas à noter les gens.
+
+00:02:05.320 --> 00:02:08.428
+Il sert à voir les dépendances et à construire un plan.
+
+00:02:09.428 --> 00:02:11.680
+Comment aide-t-on quelqu'un à progresser ?
+
+00:02:11.680 --> 00:02:14.617
+Quatre idées, simples à dire, et plus longues à appliquer.
+
+00:02:15.217 --> 00:02:18.080
+Pars de son niveau sur la tâche précise.
+
+00:02:18.080 --> 00:02:23.000
+Une même personne peut être experte sur les API et débutante en performance.
+
+00:02:23.000 --> 00:02:24.960
+Elle a besoin d'autonomie dans un cas,
+
+00:02:24.960 --> 00:02:26.446
+et d'un guide dans l'autre.
+
+00:02:27.046 --> 00:02:30.440
+Montre une fois. Faites-le ensemble la deuxième.
+
+00:02:30.440 --> 00:02:33.940
+Laisse-la faire la troisième, et reste disponible.
+
+00:02:33.940 --> 00:02:38.313
+Beaucoup de responsables sautent directement de la première à la dernière étape.
+
+00:02:38.913 --> 00:02:41.040
+Donne ton retour rapidement.
+
+00:02:41.040 --> 00:02:45.000
+Voici un fait, voici son effet, voici ce que je te propose.
+
+00:02:45.000 --> 00:02:47.000
+Les critiques se font en privé.
+
+00:02:47.000 --> 00:02:49.280
+Les réussites peuvent se dire devant tout le monde,
+
+00:02:49.280 --> 00:02:50.992
+si la personne aime cela.
+
+00:02:51.592 --> 00:02:55.360
+Et confie un domaine entier, par exemple tout le paiement.
+
+00:02:55.360 --> 00:03:00.737
+On grandit en prenant des décisions, pas en exécutant une liste écrite par quelqu'un d'autre.
+
+00:03:01.737 --> 00:03:04.180
+Tôt ou tard, un conflit apparaîtra.
+
+00:03:04.180 --> 00:03:06.960
+Un silence en réunion, des messages secs,
+
+00:03:06.960 --> 00:03:08.580
+deux personnes qui s'évitent.
+
+00:03:08.580 --> 00:03:10.544
+N'attends pas que cela passe tout seul.
+
+00:03:11.144 --> 00:03:14.200
+Écoute d'abord chacun séparément, sans juger.
+
+00:03:14.200 --> 00:03:16.080
+Puis réunis-les autour des faits.
+
+00:03:16.080 --> 00:03:20.083
+Non pas il est désagréable, mais la relecture a attendu quatre jours.
+
+00:03:20.683 --> 00:03:23.300
+Rappelle ce que les deux veulent obtenir.
+
+00:03:23.300 --> 00:03:25.580
+Cherche un accord que l'on peut observer,
+
+00:03:25.580 --> 00:03:28.480
+par exemple une relecture en moins d'une journée.
+
+00:03:28.480 --> 00:03:31.507
+Écris-le, et prends rendez-vous dans deux semaines pour vérifier.
+
+00:03:32.107 --> 00:03:35.880
+Il existe une exception. Si tu découvres un fait grave,
+
+00:03:35.880 --> 00:03:38.380
+comme du harcèlement ou de la discrimination,
+
+00:03:38.380 --> 00:03:40.540
+ce n'est plus une simple dispute.
+
+00:03:40.540 --> 00:03:43.320
+Tu alertes les ressources humaines immédiatement.
+
+00:03:43.320 --> 00:03:45.076
+Tu n'improvises pas une médiation.
+
+00:03:46.076 --> 00:03:49.100
+La communication est ton deuxième métier.
+
+00:03:49.100 --> 00:03:51.000
+Reprenons le double débit de notre API,
+
+00:03:51.000 --> 00:03:53.256
+et racontons-le à trois personnes.
+
+00:03:53.856 --> 00:03:57.820
+Au développeur, tu donnes les étapes, les données et la preuve.
+
+00:03:57.820 --> 00:04:00.153
+Il veut le voir se produire sur son écran.
+
+00:04:00.753 --> 00:04:03.320
+Au Product Owner, tu parles de l'effet :
+
+00:04:03.320 --> 00:04:05.840
+un client qui paie deux fois, quand son réseau est mauvais.
+
+00:04:05.840 --> 00:04:08.413
+Il peut alors choisir une priorité.
+
+00:04:09.013 --> 00:04:12.240
+À la direction, tu parles de coût, de délai et d'image,
+
+00:04:12.240 --> 00:04:15.180
+en une phrase. Et tu arrives avec une solution,
+
+00:04:15.180 --> 00:04:17.124
+pas seulement avec un problème.
+
+00:04:17.724 --> 00:04:19.320
+Les faits ne changent pas.
+
+00:04:19.320 --> 00:04:22.060
+Tu ne mens à personne, et tu ne caches rien.
+
+00:04:22.060 --> 00:04:25.255
+Tu choisis simplement la porte d'entrée qui convient à chacun.
+
+00:04:26.255 --> 00:04:31.140
+Question classique en entretien : vous arrivez dans une équipe sans vraie organisation
+
+00:04:31.140 --> 00:04:34.282
+de test. Que faites-vous pendant les trois premiers mois ?
+
+00:04:34.882 --> 00:04:37.020
+Le premier mois, tu écoutes.
+
+00:04:37.020 --> 00:04:39.300
+Tu rencontres les développeurs, le métier,
+
+00:04:39.300 --> 00:04:42.080
+le support. Tu lis les derniers incidents.
+
+00:04:42.080 --> 00:04:45.700
+Tu mets tout de même en place un petit contrôle rapide à chaque version,
+
+00:04:45.700 --> 00:04:47.686
+pour montrer que tu es utile.
+
+00:04:48.286 --> 00:04:51.040
+Le deuxième mois, tu poses les fondations :
+
+00:04:51.040 --> 00:04:53.760
+une stratégie d'une page, un modèle de ticket,
+
+00:04:53.760 --> 00:04:57.765
+des critères clairs. Et tu couvres les parcours qui ne doivent jamais tomber.
+
+00:04:58.365 --> 00:05:01.680
+Le troisième mois, tu automatises ce qui est stable,
+
+00:05:01.680 --> 00:05:05.340
+tu le branches dans la chaîne, et tu montres deux ou trois mesures.
+
+00:05:05.340 --> 00:05:09.400
+Celui qui répond j'installe un outil dès la première semaine fait peur.
+
+00:05:09.400 --> 00:05:12.153
+Il propose un remède avant d'avoir vu le malade.
+
+00:05:13.153 --> 00:05:17.440
+Passons à l'entretien. On te demandera de raconter une situation vécue.
+
+00:05:17.440 --> 00:05:19.560
+Sans structure, on se perd.
+
+00:05:19.560 --> 00:05:21.476
+La méthode STAR te donne un chemin.
+
+00:05:22.076 --> 00:05:25.440
+La situation et ta tâche. En vingt secondes,
+
+00:05:25.440 --> 00:05:28.200
+le contexte et ta responsabilité à toi.
+
+00:05:28.200 --> 00:05:30.420
+Beaucoup de candidats passent trois minutes ici,
+
+00:05:30.420 --> 00:05:32.268
+et le recruteur décroche.
+
+00:05:32.868 --> 00:05:36.000
+L'action, c'est le cœur. Dis je, et pas toujours nous.
+
+00:05:36.000 --> 00:05:39.390
+Explique tes choix, et pourquoi tu les as faits dans cet ordre.
+
+00:05:39.990 --> 00:05:43.620
+Le résultat, avec un chiffre si tu peux le justifier.
+
+00:05:43.620 --> 00:05:46.760
+On te demandera sur quelle période, et mesuré comment.
+
+00:05:46.760 --> 00:05:49.260
+Prépare la réponse, ou retire le chiffre.
+
+00:05:49.260 --> 00:05:51.600
+J'ajoute toujours une dernière étape :
+
+00:05:51.600 --> 00:05:53.120
+ce que tu fais autrement depuis.
+
+00:05:53.120 --> 00:05:55.350
+C'est elle qui montre ta maturité.
+
+00:05:56.350 --> 00:05:58.860
+Un entretien va dans les deux sens.
+
+00:05:58.860 --> 00:06:01.780
+À la fin, on te demandera si tu as des questions.
+
+00:06:01.780 --> 00:06:04.000
+Répondre non est une occasion manquée.
+
+00:06:04.000 --> 00:06:04.809
+En voici trois.
+
+00:06:05.409 --> 00:06:08.880
+Le dernier incident important, et ce qui a changé ensuite.
+
+00:06:08.880 --> 00:06:12.940
+La réponse te dira si cette entreprise apprend de ses erreurs,
+
+00:06:12.940 --> 00:06:14.942
+ou si elle cherche des coupables.
+
+00:06:15.542 --> 00:06:19.140
+Qui décide en cas de désaccord avant une livraison ?
+
+00:06:19.140 --> 00:06:21.620
+Tu découvriras ainsi le vrai poids de la qualité,
+
+00:06:21.620 --> 00:06:23.914
+au-delà des belles phrases de l'annonce.
+
+00:06:24.514 --> 00:06:27.140
+Et ce qui doit avoir changé dans six mois.
+
+00:06:27.140 --> 00:06:29.660
+Tu sauras alors ce que l'on attend vraiment de toi,
+
+00:06:29.660 --> 00:06:32.622
+et tu pourras décider si cette mission te convient.
+
+00:06:33.622 --> 00:06:38.560
+Un moment délicat. Le recruteur te demande si tu maîtrises un outil que tu n'as jamais
+
+00:06:38.560 --> 00:06:41.520
+utilisé. Réponds-tu oui, bien sûr ?
+
+00:06:41.520 --> 00:06:43.000
+Réponds-tu simplement non ?
+
+00:06:43.000 --> 00:06:47.293
+Ou réponds-tu pas encore, en citant un outil proche et un plan pour apprendre ?
+
+00:06:47.893 --> 00:06:50.720
+Pense à la question suivante du recruteur,
+
+00:06:50.720 --> 00:06:53.088
+celle qui viendra juste après ta réponse.
+
+00:06:59.688 --> 00:07:03.680
+C'est la réponse C. Tu es honnête, et tu montres comment tu raisonnes.
+
+00:07:03.680 --> 00:07:06.440
+La réponse A tombera à la première question précise,
+
+00:07:06.440 --> 00:07:08.680
+et avec elle, toute la confiance.
+
+00:07:08.680 --> 00:07:11.880
+La réponse B est honnête, mais elle ferme la discussion.
+
+00:07:11.880 --> 00:07:13.920
+Personne ne connaît tous les outils.
+
+00:07:13.920 --> 00:07:17.406
+En revanche, on attend d'un Lead qu'il sache comment combler un manque.
+
+00:07:18.406 --> 00:07:21.800
+On te parlera sûrement d'intelligence artificielle.
+
+00:07:21.800 --> 00:07:24.984
+Prépare une réponse nuancée, sans peur et sans rêve.
+
+00:07:25.584 --> 00:07:29.125
+Elle peut proposer des cas oubliés, résumer un journal,
+
+00:07:29.125 --> 00:07:34.540
+ébaucher un script. Mais elle invente parfois une règle avec beaucoup d'assurance.
+
+00:07:34.540 --> 00:07:37.663
+Compare toujours sa proposition à la demande écrite.
+
+00:07:38.262 --> 00:07:41.620
+Ne lui envoie ni donnée de client, ni code confidentiel,
+
+00:07:41.620 --> 00:07:44.329
+sans autorisation de ton entreprise.
+
+00:07:44.929 --> 00:07:47.420
+Et méfie-toi des tests trop dociles.
+
+00:07:47.420 --> 00:07:50.240
+Pour vérifier qu'un test généré est utile,
+
+00:07:50.240 --> 00:07:53.840
+casse volontairement l'application, dans un environnement à toi.
+
+00:07:53.840 --> 00:07:56.340
+S'il reste vert, il ne protège rien.
+
+00:07:56.340 --> 00:07:59.832
+Ce conseil vaut d'ailleurs aussi pour les tests écrits par des humains.
+
+00:08:00.832 --> 00:08:03.020
+Dernier exercice du cours.
+
+00:08:03.020 --> 00:08:06.840
+Voici la question : vous arrivez sur un produit sans aucun test,
+
+00:08:06.840 --> 00:08:09.120
+que faites-vous ? Prépare trois idées,
+
+00:08:09.120 --> 00:08:11.100
+puis enregistre-toi avec ton téléphone,
+
+00:08:11.100 --> 00:08:13.295
+pendant deux minutes maximum.
+
+00:08:13.895 --> 00:08:17.140
+Écoute-toi ensuite comme si tu étais le recruteur.
+
+00:08:17.140 --> 00:08:20.951
+C'est désagréable les premières fois, et terriblement efficace.
+
+00:08:20.951 --> 00:08:23.650
+Mets la vidéo en pause, et fais-le vraiment.
+
+00:08:28.650 --> 00:08:31.940
+Voici un exemple, que tu adapteras à ton vécu.
+
+00:08:31.940 --> 00:08:34.154
+Je le dis comme je le dirais à voix haute.
+
+00:08:34.754 --> 00:08:38.060
+Je commence par écouter. Quels sont les derniers incidents,
+
+00:08:38.060 --> 00:08:40.600
+et qu'est-ce qui ferait le plus mal à l'entreprise ?
+
+00:08:40.600 --> 00:08:44.543
+En deux semaines, j'ai une carte des risques partagée avec le métier.
+
+00:08:45.143 --> 00:08:47.200
+Puis je protège l'essentiel.
+
+00:08:47.200 --> 00:08:50.200
+Avec l'équipe, je choisis cinq parcours vitaux,
+
+00:08:50.200 --> 00:08:52.908
+vérifiés à chaque version, à la main s'il le faut.
+
+00:08:53.508 --> 00:08:55.820
+Enfin, j'automatise ce qui est stable,
+
+00:08:55.820 --> 00:08:59.980
+au bon niveau, et je montre l'évolution avec deux ou trois mesures.
+
+00:08:59.980 --> 00:09:04.240
+Et je termine par une question : quel a été votre dernier incident important ?
+
+00:09:04.240 --> 00:09:08.944
+Cette question transforme un interrogatoire en conversation entre collègues.
+
+00:09:09.944 --> 00:09:14.385
+Prenons un instant pour regarder le chemin parcouru depuis le premier module.
+
+00:09:14.985 --> 00:09:17.740
+Tu sais poser les bonnes questions avant le code,
+
+00:09:17.740 --> 00:09:22.381
+écrire un cas clair, trouver un défaut et le raconter pour qu'il soit corrigé.
+
+00:09:22.981 --> 00:09:27.700
+Tu sais choisir quoi automatiser, placer une porte qualité dans la chaîne,
+
+00:09:27.700 --> 00:09:30.400
+lire un tir de charge, contrôler un droit d'accès,
+
+00:09:30.400 --> 00:09:32.791
+et poser ta souris pendant deux minutes.
+
+00:09:33.391 --> 00:09:36.120
+Tu sais transformer des résultats en un avis clair,
+
+00:09:36.120 --> 00:09:39.340
+et tu connais les premiers gestes d'un QA Lead :
+
+00:09:39.340 --> 00:09:43.028
+écouter, faire grandir, et parler à chacun dans sa langue.
+
+00:09:43.628 --> 00:09:46.780
+Maintenant, pratique. Les travaux pratiques t'attendent,
+
+00:09:46.780 --> 00:09:49.179
+avec l'API Virement et ses huit défauts.
+
+00:09:49.179 --> 00:09:51.840
+Trouve-les, écris-les, automatise leur détection,
+
+00:09:51.840 --> 00:09:53.960
+et fais passer la porte au vert.
+
+00:09:53.960 --> 00:09:56.340
+C'est en testant que l'on devient testeur.
+
+00:09:56.340 --> 00:09:59.998
+Merci de m'avoir suivi jusqu'ici, et bonne route dans la qualité.

@@ -1,0 +1,547 @@
+WEBVTT
+
+00:00:00.600 --> 00:00:04.320
+Ici Idriss Kriouile, Tech Lead Automation et QA.
+
+00:00:04.320 --> 00:00:08.140
+Tu as trouvé un défaut. Bravo, mais le travail commence à peine.
+
+00:00:08.140 --> 00:00:10.840
+Il faut maintenant le raconter pour qu'il soit corrigé,
+
+00:00:10.840 --> 00:00:13.100
+puis décider s'il passe avant les autres.
+
+00:00:13.100 --> 00:00:16.300
+Ce module t'apprend ces deux gestes, qui sont au cœur du métier.
+
+00:00:17.300 --> 00:00:22.180
+Un ticket de bug, c'est une lettre envoyée à quelqu'un qui n'a pas vu ce que tu as vu.
+
+00:00:22.180 --> 00:00:23.411
+Comparons deux lettres.
+
+00:00:24.011 --> 00:00:26.060
+La première ne contient qu'une émotion.
+
+00:00:26.060 --> 00:00:29.700
+Le développeur ne sait ni quoi faire, ni où chercher,
+
+00:00:29.700 --> 00:00:33.040
+ni avec quelles données. Il va te répondre par une question,
+
+00:00:33.040 --> 00:00:36.000
+puis une autre, et une demi-journée est perdue.
+
+00:00:36.000 --> 00:00:38.017
+Le mot encore est même un reproche.
+
+00:00:38.617 --> 00:00:42.280
+La seconde lui permet de reproduire le défaut en deux minutes,
+
+00:00:42.280 --> 00:00:45.560
+tout seul. C'est le vrai critère d'un bon ticket :
+
+00:00:45.560 --> 00:00:47.476
+on peut le corriger sans te rappeler.
+
+00:00:48.476 --> 00:00:52.180
+Voici un ticket complet, sur un défaut de notre API école.
+
+00:00:52.180 --> 00:00:56.960
+Quand le réseau est mauvais, un client peut envoyer deux fois la même demande.
+
+00:00:56.960 --> 00:00:59.447
+Une clé unique doit éviter le double débit.
+
+00:01:00.047 --> 00:01:02.420
+Le titre dit où, dans quelle condition,
+
+00:01:02.420 --> 00:01:07.220
+et ce qui se passe. On doit comprendre le problème sans ouvrir le ticket.
+
+00:01:07.220 --> 00:01:10.632
+Le contexte donne la version et la situation de départ.
+
+00:01:11.232 --> 00:01:14.400
+Les étapes sont courtes et numérotables.
+
+00:01:14.400 --> 00:01:17.620
+Retire tout ce qui n'est pas nécessaire pour voir le défaut.
+
+00:01:17.620 --> 00:01:20.400
+Si tu peux le reproduire sans te déconnecter,
+
+00:01:20.400 --> 00:01:21.165
+n'en parle pas.
+
+00:01:21.765 --> 00:01:25.180
+Ensuite, le résultat obtenu et le résultat attendu,
+
+00:01:25.180 --> 00:01:28.060
+côte à côte. L'attendu cite sa source,
+
+00:01:28.060 --> 00:01:33.086
+ici la règle cinq. Sans source, ce n'est que ton avis contre celui du développeur.
+
+00:01:33.686 --> 00:01:36.240
+Pour finir, la fréquence et l'impact.
+
+00:01:36.240 --> 00:01:38.600
+L'impact s'écrit avec les mots du client :
+
+00:01:38.600 --> 00:01:40.982
+il paie deux fois. Pas avec les mots du code.
+
+00:01:41.982 --> 00:01:44.700
+Comment obtenir des étapes aussi courtes ?
+
+00:01:44.700 --> 00:01:47.500
+En réduisant le défaut. C'est une petite enquête,
+
+00:01:47.500 --> 00:01:50.255
+et c'est l'une des parties les plus amusantes du métier.
+
+00:01:50.855 --> 00:01:53.780
+Tu commences par refaire exactement la même chose,
+
+00:01:53.780 --> 00:01:56.820
+pour être certain que le symptôme revient.
+
+00:01:56.820 --> 00:02:00.878
+Si tu changes trois choses à la fois, tu ne sauras jamais laquelle comptait.
+
+00:02:01.478 --> 00:02:03.689
+Ensuite, tu modifies un seul détail.
+
+00:02:03.689 --> 00:02:05.980
+Un virement de cinq mille est refusé.
+
+00:02:05.980 --> 00:02:08.880
+Et avec un autre compte ? Toujours refusé.
+
+00:02:08.880 --> 00:02:11.877
+Donc le compte ne joue aucun rôle, et tu peux l'oublier.
+
+00:02:12.477 --> 00:02:14.440
+Tu continues avec le montant.
+
+00:02:14.440 --> 00:02:18.940
+À quatre mille neuf cent quatre-vingt-dix-neuf euros et quatre-vingt-dix-neuf centimes,
+
+00:02:18.940 --> 00:02:21.629
+le virement passe. Voilà la condition :
+
+00:02:21.629 --> 00:02:23.920
+seul le maximum exact est refusé.
+
+00:02:23.920 --> 00:02:28.400
+Ton titre est trouvé, et le développeur devine déjà quelle comparaison corriger.
+
+00:02:28.400 --> 00:02:30.491
+Tu n'as pas eu besoin de lire le code.
+
+00:02:31.491 --> 00:02:33.225
+Prends une minute pour relire.
+
+00:02:33.225 --> 00:02:36.581
+Cinq questions t'éviteront la plupart des allers et retours.
+
+00:02:37.181 --> 00:02:40.440
+L'as-tu reproduit ? S'il n'apparaît qu'une fois sur dix,
+
+00:02:40.440 --> 00:02:43.120
+écris-le. Un défaut intermittent reste un défaut,
+
+00:02:43.120 --> 00:02:45.113
+et sa fréquence est un indice.
+
+00:02:45.713 --> 00:02:49.940
+Existe-t-il déjà ? Un doublon fait perdre du temps à deux personnes.
+
+00:02:49.940 --> 00:02:54.170
+Si le ticket existe, ajoute plutôt ton information à l'intérieur.
+
+00:02:54.770 --> 00:02:56.640
+La preuve est-elle utile ?
+
+00:02:56.640 --> 00:03:01.800
+Une capture recadrée, une réponse complète de l'API ou quelques lignes de journal valent
+
+00:03:01.800 --> 00:03:03.542
+mieux qu'une vidéo de dix minutes.
+
+00:03:04.142 --> 00:03:08.281
+Y a-t-il un nom, un numéro de carte, un mot de passe dans ta capture ?
+
+00:03:08.281 --> 00:03:11.400
+Masque-les. Un ticket est lu par beaucoup de monde,
+
+00:03:11.400 --> 00:03:13.002
+parfois hors de l'entreprise.
+
+00:03:13.602 --> 00:03:16.040
+Un seul défaut par ticket, enfin.
+
+00:03:16.040 --> 00:03:18.620
+Sinon, l'un sera corrigé, l'autre oublié,
+
+00:03:18.620 --> 00:03:20.630
+et personne ne saura si l'on peut fermer.
+
+00:03:21.630 --> 00:03:24.580
+Une fois envoyé, le ticket commence sa vie.
+
+00:03:24.580 --> 00:03:27.870
+Les noms changent selon les outils, mais l'idée reste la même.
+
+00:03:28.470 --> 00:03:31.220
+Il est d'abord trié. Soit on l'accepte,
+
+00:03:31.220 --> 00:03:35.580
+soit on le ferme, parce que c'est un doublon ou parce que le comportement est en réalité
+
+00:03:35.580 --> 00:03:39.009
+voulu. Une fermeture s'explique toujours par une phrase.
+
+00:03:39.609 --> 00:03:43.800
+Après la correction, quelqu'un rejoue exactement les mêmes étapes.
+
+00:03:43.800 --> 00:03:46.840
+C'est le retest. S'il réussit, on ferme.
+
+00:03:46.840 --> 00:03:49.760
+S'il échoue, le ticket retourne chez le développeur,
+
+00:03:49.760 --> 00:03:51.226
+avec la nouvelle preuve.
+
+00:03:51.826 --> 00:03:54.900
+Parfois, l'équipe décide de corriger plus tard.
+
+00:03:54.900 --> 00:03:58.680
+Ce n'est pas un échec, à condition que la décision soit écrite,
+
+00:03:58.680 --> 00:04:04.279
+avec une raison. Un défaut différé que tout le monde a oublié devient un incident surprise.
+
+00:04:05.279 --> 00:04:07.980
+Deux mots reviennent sans cesse dans ces discussions :
+
+00:04:07.980 --> 00:04:09.508
+sévérité et priorité.
+
+00:04:10.108 --> 00:04:13.100
+La sévérité mesure la gravité de l'effet.
+
+00:04:13.100 --> 00:04:15.180
+De l'argent perdu, c'est critique.
+
+00:04:15.180 --> 00:04:17.620
+Un texte mal aligné, c'est mineur.
+
+00:04:17.620 --> 00:04:21.060
+Le testeur la propose, en suivant une grille écrite à l'avance,
+
+00:04:21.060 --> 00:04:23.052
+et pas selon son humeur du matin.
+
+00:04:23.652 --> 00:04:26.180
+La priorité dit quand on corrige.
+
+00:04:26.180 --> 00:04:29.760
+Elle dépend du métier, des dates, du nombre de personnes touchées.
+
+00:04:29.760 --> 00:04:32.109
+Elle se décide avec le Product Owner.
+
+00:04:32.709 --> 00:04:34.380
+Les deux peuvent diverger.
+
+00:04:34.380 --> 00:04:37.445
+Le nom de la banque mal écrit sur la page d'accueil ?
+
+00:04:37.445 --> 00:04:41.080
+Sévérité faible, mais priorité haute, car tout le monde le voit.
+
+00:04:41.080 --> 00:04:44.080
+Un plantage dans un écran utilisé une fois par an,
+
+00:04:44.080 --> 00:04:46.039
+avec une solution de secours ?
+
+00:04:46.039 --> 00:04:48.437
+Sévérité haute, mais priorité plus basse.
+
+00:04:49.437 --> 00:04:54.380
+À toi de classer. Le mot de passe des clients apparaît en clair dans les journaux internes
+
+00:04:54.380 --> 00:04:57.592
+de l'application. Aucun client ne s'en plaint.
+
+00:04:57.592 --> 00:04:59.897
+Sévérité faible, car c'est invisible ?
+
+00:04:59.897 --> 00:05:01.400
+Sévérité et priorité hautes ?
+
+00:05:01.400 --> 00:05:04.330
+Ou bien sévérité haute, mais priorité basse ?
+
+00:05:04.930 --> 00:05:10.217
+Réfléchis à ce qui arriverait si ces journaux étaient copiés par une personne mal intentionnée.
+
+00:05:16.817 --> 00:05:19.840
+C'est la réponse B. L'effet possible est énorme,
+
+00:05:19.840 --> 00:05:23.300
+et chaque jour ajoute de nouveaux mots de passe dans les fichiers.
+
+00:05:23.300 --> 00:05:26.740
+Le silence des clients ne veut pas dire que le risque est faible.
+
+00:05:26.740 --> 00:05:29.840
+Il veut seulement dire que personne ne l'a encore vu.
+
+00:05:29.840 --> 00:05:32.566
+La réponse C oublie que l'exposition continue.
+
+00:05:33.566 --> 00:05:36.040
+Nous savons classer les défauts trouvés.
+
+00:05:36.040 --> 00:05:39.280
+Mais comment choisir où chercher, avant de les avoir trouvés ?
+
+00:05:39.280 --> 00:05:42.740
+Grâce au risque. Un risque, c'est un problème possible,
+
+00:05:42.740 --> 00:05:44.456
+qui n'est pas encore arrivé.
+
+00:05:45.056 --> 00:05:48.620
+Première question : quelle est la probabilité que cela casse ?
+
+00:05:48.620 --> 00:05:51.260
+Elle monte quand le code est nouveau, complexe,
+
+00:05:51.260 --> 00:05:55.040
+modifié en urgence, ou quand cette zone a déjà eu beaucoup de défauts.
+
+00:05:55.640 --> 00:05:58.480
+Deuxième question : quel serait l'impact ?
+
+00:05:58.480 --> 00:06:01.360
+On pense à l'argent, à la sécurité des personnes,
+
+00:06:01.360 --> 00:06:05.299
+à la loi, au nombre d'utilisateurs et à l'image de l'entreprise.
+
+00:06:05.899 --> 00:06:08.217
+On donne une note de un à cinq à chacune,
+
+00:06:08.217 --> 00:06:11.100
+puis on multiplie. Un nouveau calcul d'intérêts,
+
+00:06:11.100 --> 00:06:13.060
+noté quatre et cinq, obtient vingt.
+
+00:06:13.060 --> 00:06:15.780
+Un bouton qui change de couleur obtient un ou deux.
+
+00:06:15.780 --> 00:06:17.940
+Le score sert à classer et à discuter,
+
+00:06:17.940 --> 00:06:20.820
+rien de plus. Et on ne le calcule jamais seul :
+
+00:06:20.820 --> 00:06:24.450
+le métier connaît l'impact, les développeurs connaissent la fragilité.
+
+00:06:25.450 --> 00:06:28.860
+Prenons un cas d'école. Il te reste trente heures de test.
+
+00:06:28.860 --> 00:06:33.311
+Sept sujets t'attendent, et leur total dépasse quarante heures. Que fais-tu ?
+
+00:06:33.911 --> 00:06:37.080
+Le paiement arrive en tête : le prestataire est nouveau,
+
+00:06:37.080 --> 00:06:39.240
+et une panne coûterait très cher.
+
+00:06:39.240 --> 00:06:42.460
+Ensuite la connexion. Son code n'a pas changé,
+
+00:06:42.460 --> 00:06:45.540
+mais la bibliothèque qu'elle utilise a été mise à jour.
+
+00:06:45.540 --> 00:06:47.746
+Et si la connexion tombe, tout tombe.
+
+00:06:48.346 --> 00:06:51.529
+Le remboursement et la recherche ont le même score,
+
+00:06:51.529 --> 00:06:54.920
+douze. Pour les départager, je regarde l'impact.
+
+00:06:54.920 --> 00:06:57.894
+Le remboursement touche l'argent, il passe donc devant.
+
+00:06:58.494 --> 00:07:03.200
+En bas du tableau, l'export fiscal, le nouveau tableau de bord et les pages d'aide.
+
+00:07:03.200 --> 00:07:05.800
+Tout ne rentrera pas. Il faut l'assumer,
+
+00:07:05.800 --> 00:07:07.119
+et surtout le dire.
+
+00:07:08.119 --> 00:07:11.960
+Dans les travaux pratiques, un petit script fait ce calcul.
+
+00:07:11.960 --> 00:07:15.321
+Voici son vrai résultat, avec les fins de ligne raccourcies.
+
+00:07:15.921 --> 00:07:19.240
+Les trois premiers sujets prennent vingt-quatre heures.
+
+00:07:19.240 --> 00:07:20.884
+Jusque-là, tout le monde sera d'accord.
+
+00:07:21.484 --> 00:07:25.080
+La recherche demande sept heures, et il n'en reste que six.
+
+00:07:25.080 --> 00:07:27.420
+Le script la saute, et prend l'export fiscal,
+
+00:07:27.420 --> 00:07:30.440
+plus court. C'est un calcul, pas une décision.
+
+00:07:30.440 --> 00:07:34.260
+Toi, tu peux proposer mieux : tester la recherche pendant six heures,
+
+00:07:34.260 --> 00:07:39.486
+sur l'essentiel, et garder l'export pour la semaine suivante s'il n'est pas utilisé avant.
+
+00:07:40.086 --> 00:07:42.100
+Les deux derniers restent dehors.
+
+00:07:42.100 --> 00:07:46.820
+Tu l'écris, tu l'expliques, et tu demandes au Product Owner s'il accepte ce risque.
+
+00:07:46.820 --> 00:07:49.000
+Une phrase suffit : avec trente heures,
+
+00:07:49.000 --> 00:07:51.260
+nous ne couvrirons pas le nouveau tableau de bord,
+
+00:07:51.260 --> 00:07:54.220
+le risque est un affichage faux, sans perte d'argent.
+
+00:07:54.220 --> 00:07:56.760
+Un risque annoncé est une décision d'équipe.
+
+00:07:56.760 --> 00:07:58.582
+Un risque caché est une faute.
+
+00:07:59.582 --> 00:08:03.700
+Voici un ticket reçu un lundi matin, dans un cas inventé.
+
+00:08:03.700 --> 00:08:06.300
+Le site plante quand je paie, c'est encore cassé,
+
+00:08:06.300 --> 00:08:08.360
+avec deux points d'exclamation.
+
+00:08:08.360 --> 00:08:10.480
+Transforme-le en ticket utile.
+
+00:08:10.480 --> 00:08:12.608
+Tu peux inventer les détails qui manquent.
+
+00:08:13.208 --> 00:08:15.620
+N'oublie pas la source du résultat attendu,
+
+00:08:15.620 --> 00:08:18.530
+et propose une sévérité et une priorité.
+
+00:08:18.530 --> 00:08:21.285
+Mets la vidéo en pause pendant cinq minutes.
+
+00:08:26.285 --> 00:08:28.884
+Voici ma version. Compare-la avec la tienne,
+
+00:08:28.884 --> 00:08:29.808
+ligne par ligne.
+
+00:08:30.408 --> 00:08:33.900
+Le titre nomme le symptôme et la condition.
+
+00:08:33.900 --> 00:08:35.860
+Ce n'est plus tout le paiement qui plante,
+
+00:08:35.860 --> 00:08:38.040
+c'est le paiement avec un code promo.
+
+00:08:38.040 --> 00:08:40.389
+Le développeur sait déjà où regarder.
+
+00:08:40.989 --> 00:08:44.900
+Les étapes sont au nombre de trois, avec un montant et un code.
+
+00:08:44.900 --> 00:08:46.145
+Rien de superflu.
+
+00:08:46.745 --> 00:08:49.640
+Le résultat obtenu décrit des faits observés,
+
+00:08:49.640 --> 00:08:52.100
+y compris celui qui fait le plus mal :
+
+00:08:52.100 --> 00:08:55.158
+la carte est débitée, mais la commande n'existe pas.
+
+00:08:55.758 --> 00:09:00.160
+Le résultat attendu renvoie à un critère écrit de la demande.
+
+00:09:00.160 --> 00:09:02.540
+La discussion porte alors sur un texte,
+
+00:09:02.540 --> 00:09:03.663
+pas sur des opinions.
+
+00:09:04.263 --> 00:09:07.400
+Sévérité critique, car le client perd de l'argent.
+
+00:09:07.400 --> 00:09:11.040
+Priorité haute, car cela peut toucher chaque nouvelle commande.
+
+00:09:11.040 --> 00:09:12.710
+Et le mot encore a disparu.
+
+00:09:13.710 --> 00:09:16.380
+Un bon ticket contient des faits, des étapes,
+
+00:09:16.380 --> 00:09:19.698
+l'obtenu et l'attendu. On peut le corriger sans te rappeler.
+
+00:09:20.298 --> 00:09:24.420
+La sévérité parle de l'effet, la priorité parle de l'ordre.
+
+00:09:24.420 --> 00:09:28.130
+Ne mets pas tout en critique, sinon plus personne ne te lira.
+
+00:09:28.730 --> 00:09:32.320
+Le risque, c'est la probabilité multipliée par l'impact.
+
+00:09:32.320 --> 00:09:35.883
+Il te dit où passer ton temps, et ce que tu dois faire accepter.
+
+00:09:36.482 --> 00:09:40.020
+Dans le prochain module, nous ouvrons enfin le moteur.
+
+00:09:40.020 --> 00:09:42.760
+Tu vas comprendre le langage du web, HTTP,
+
+00:09:42.760 --> 00:09:45.785
+et tester une API comme un professionnel.

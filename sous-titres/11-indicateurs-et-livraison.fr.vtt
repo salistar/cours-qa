@@ -1,0 +1,559 @@
+WEBVTT
+
+00:00:00.600 --> 00:00:04.060
+Ici Idriss Kriouile, Tech Lead Automation et QA.
+
+00:00:04.060 --> 00:00:06.860
+Nous sommes jeudi soir. La livraison est prévue demain,
+
+00:00:06.860 --> 00:00:09.860
+et tout le monde se tourne vers toi avec la même question :
+
+00:00:09.860 --> 00:00:12.380
+alors, on peut y aller ? Dans ce module,
+
+00:00:12.380 --> 00:00:14.220
+tu vas apprendre à répondre calmement,
+
+00:00:14.220 --> 00:00:16.520
+avec des faits, quelques chiffres bien choisis,
+
+00:00:16.520 --> 00:00:18.356
+et une recommandation claire.
+
+00:00:19.356 --> 00:00:22.560
+Le tableau de bord d'une voiture montre peu de choses :
+
+00:00:22.560 --> 00:00:25.460
+la vitesse, le carburant, quelques alertes.
+
+00:00:25.460 --> 00:00:28.180
+Il n'affiche pas le nombre de tours de roue depuis ce matin.
+
+00:00:28.180 --> 00:00:31.483
+Ce serait exact, et parfaitement inutile.
+
+00:00:32.083 --> 00:00:35.140
+Pour chaque indicateur, pose-toi cette question :
+
+00:00:35.140 --> 00:00:38.760
+si le chiffre double demain, est-ce que nous changeons quelque chose ?
+
+00:00:38.760 --> 00:00:41.120
+Si la réponse est non, supprime-le.
+
+00:00:41.120 --> 00:00:45.280
+Un tableau de bord avec cinq mesures lues vaut mieux qu'un écran de trente courbes que
+
+00:00:45.280 --> 00:00:47.933
+tout le monde admire et que personne n'utilise.
+
+00:00:48.933 --> 00:00:51.040
+Voici ma sélection de départ.
+
+00:00:51.040 --> 00:00:54.585
+Cinq indicateurs, et pour chacun, une décision possible.
+
+00:00:55.185 --> 00:00:58.840
+Les défauts échappés sont ceux que les clients ont trouvés avant nous.
+
+00:00:58.840 --> 00:01:01.580
+Ils font mal, mais ils enseignent beaucoup.
+
+00:01:01.580 --> 00:01:03.660
+S'ils viennent toujours du même endroit,
+
+00:01:03.660 --> 00:01:05.494
+tu sais où renforcer les tests.
+
+00:01:06.094 --> 00:01:10.580
+La couverture des risques dit quelle part des risques importants a été vérifiée.
+
+00:01:10.580 --> 00:01:12.800
+Elle est plus parlante qu'un nombre de tests,
+
+00:01:12.800 --> 00:01:15.855
+car dix tests peuvent vérifier dix fois la même chose.
+
+00:01:15.855 --> 00:01:18.960
+Dire huit risques importants sur dix sont vérifiés,
+
+00:01:18.960 --> 00:01:22.827
+et voici les deux qui manquent, cela ouvre tout de suite une vraie discussion.
+
+00:01:23.427 --> 00:01:28.120
+Les tests instables et la durée de la chaîne mesurent la santé de ton outil.
+
+00:01:28.120 --> 00:01:31.335
+Une suite lente ou menteuse ne protège plus personne.
+
+00:01:31.935 --> 00:01:35.500
+Et les tickets rouverts montrent les corrections qui n'ont pas tenu.
+
+00:01:35.500 --> 00:01:38.840
+Un taux élevé invite à parler de la compréhension du besoin,
+
+00:01:38.840 --> 00:01:42.307
+ou des tests unitaires, avec l'équipe de développement.
+
+00:01:43.307 --> 00:01:46.900
+Prenons un exemple simple, avec des nombres inventés.
+
+00:01:46.900 --> 00:01:50.000
+Une équipe a trouvé quatre-vingt-dix défauts avant la livraison.
+
+00:01:50.000 --> 00:01:52.624
+Les clients en ont trouvé dix ensuite.
+
+00:01:53.224 --> 00:01:55.980
+Le total est de cent, dont dix échappés.
+
+00:01:55.980 --> 00:01:57.540
+Le taux est donc de dix pour cent.
+
+00:01:57.540 --> 00:02:00.041
+Facile à calculer, facile à montrer.
+
+00:02:00.641 --> 00:02:02.520
+Mais ne t'arrête pas au nombre.
+
+00:02:02.520 --> 00:02:04.940
+Où sont ces dix défauts ? Sont-ils graves ?
+
+00:02:04.940 --> 00:02:07.580
+Dix fautes d'orthographe ou un seul double paiement,
+
+00:02:07.580 --> 00:02:09.220
+ce n'est pas la même histoire.
+
+00:02:09.220 --> 00:02:13.700
+Et attention à la comparaison : si deux fois plus de clients utilisent la version,
+
+00:02:13.700 --> 00:02:17.470
+ils trouveront davantage de défauts, même si la qualité n'a pas baissé.
+
+00:02:18.470 --> 00:02:22.100
+Certains chiffres brillent, et ils mènent pourtant dans la mauvaise direction.
+
+00:02:22.100 --> 00:02:23.354
+En voici trois.
+
+00:02:23.954 --> 00:02:27.000
+Mille tests exécutés, cela impressionne.
+
+00:02:27.000 --> 00:02:29.160
+Mais s'ils vérifient tous la même page,
+
+00:02:29.160 --> 00:02:30.960
+tu n'as presque rien protégé.
+
+00:02:30.960 --> 00:02:32.823
+L'activité n'est pas un résultat.
+
+00:02:33.423 --> 00:02:36.220
+Compter les bugs par testeur, c'est pire.
+
+00:02:36.220 --> 00:02:38.780
+Chacun va découper un défaut en cinq tickets,
+
+00:02:38.780 --> 00:02:40.940
+ou se battre pour un pixel.
+
+00:02:40.940 --> 00:02:43.920
+Quand une mesure devient un objectif personnel,
+
+00:02:43.920 --> 00:02:46.640
+les gens s'occupent de la mesure, et plus du produit.
+
+00:02:47.240 --> 00:02:52.240
+La couverture de code indique quelles lignes ont été exécutées par les tests.
+
+00:02:52.240 --> 00:02:54.900
+Elle ne dit pas si le résultat a été vérifié.
+
+00:02:54.900 --> 00:02:59.040
+Un test sans aucune vérification peut couvrir cent pour cent du code.
+
+00:02:59.040 --> 00:03:01.400
+Une couverture basse signale un trou.
+
+00:03:01.400 --> 00:03:03.513
+Une couverture haute ne prouve rien.
+
+00:03:04.513 --> 00:03:08.680
+Un cas d'école. Le taux de défauts échappés passe de vingt à dix pour cent.
+
+00:03:08.680 --> 00:03:10.840
+La direction veut fêter cela.
+
+00:03:10.840 --> 00:03:14.020
+Mais tu remarques que trois fois moins de clients utilisent cette version.
+
+00:03:14.020 --> 00:03:17.680
+La qualité a doublé ? On ne peut pas encore conclure ?
+
+00:03:17.680 --> 00:03:18.701
+Ou elle a baissé ?
+
+00:03:19.301 --> 00:03:21.940
+Demande-toi qui découvre les défauts en production,
+
+00:03:21.940 --> 00:03:25.442
+et ce qui arrive quand ces personnes sont moins nombreuses.
+
+00:03:32.042 --> 00:03:34.820
+C'est la réponse B. Moins de clients, c'est moins d'yeux,
+
+00:03:34.820 --> 00:03:36.800
+donc moins de défauts signalés.
+
+00:03:36.800 --> 00:03:38.640
+La baisse vient peut-être de là.
+
+00:03:38.640 --> 00:03:40.960
+Rien ne prouve non plus que la qualité a diminué.
+
+00:03:40.960 --> 00:03:44.260
+Regarde la gravité, compare des périodes semblables,
+
+00:03:44.260 --> 00:03:48.095
+et suis la tendance sur plusieurs versions avant d'ouvrir le champagne.
+
+00:03:49.095 --> 00:03:51.180
+Revenons à notre jeudi soir.
+
+00:03:51.180 --> 00:03:54.260
+Avant de donner ton avis, réponds à quatre questions.
+
+00:03:54.260 --> 00:03:55.651
+Elles tiennent dans une poche.
+
+00:03:56.251 --> 00:03:58.500
+L'essentiel a-t-il été vérifié ?
+
+00:03:58.500 --> 00:04:01.400
+Et sur la version exacte qui sera livrée ?
+
+00:04:01.400 --> 00:04:04.699
+Une petite correction ajoutée ce midi change la réponse.
+
+00:04:05.299 --> 00:04:06.800
+Quels défauts restent ouverts ?
+
+00:04:06.800 --> 00:04:09.080
+Pour chacun, dis l'effet sur le client,
+
+00:04:09.080 --> 00:04:10.140
+et s'il existe une solution de secours.
+
+00:04:10.140 --> 00:04:14.953
+Une liste de numéros de tickets n'aide personne à décider.
+
+00:04:15.553 --> 00:04:17.540
+Qu'est-ce qui n'a pas été testé ?
+
+00:04:17.540 --> 00:04:20.980
+C'est la question que l'on évite, et la plus importante.
+
+00:04:20.980 --> 00:04:24.028
+Ce que tu caches aujourd'hui te sera reproché demain.
+
+00:04:24.628 --> 00:04:26.560
+Sait-on revenir en arrière ?
+
+00:04:26.560 --> 00:04:30.760
+Quand le retour prend cinq minutes, on peut accepter un petit risque.
+
+00:04:30.760 --> 00:04:35.120
+Quand il est impossible, par exemple après une transformation des données,
+
+00:04:35.120 --> 00:04:36.843
+on devient beaucoup plus exigeant.
+
+00:04:37.843 --> 00:04:40.020
+Beaucoup pensent qu'il n'y a que deux réponses,
+
+00:04:40.020 --> 00:04:42.220
+oui ou non. Il en existe une troisième,
+
+00:04:42.220 --> 00:04:44.334
+et c'est souvent la plus utile.
+
+00:04:44.934 --> 00:04:49.240
+Si les critères sont atteints et que les risques restants sont acceptables,
+
+00:04:49.240 --> 00:04:51.319
+ton avis est favorable. C'est un go.
+
+00:04:51.919 --> 00:04:55.000
+Si un critère manque, regarde la gravité.
+
+00:04:55.000 --> 00:04:58.340
+Une faille de sécurité, une perte d'argent ou de données,
+
+00:04:58.340 --> 00:05:01.280
+une obligation légale : l'avis est défavorable.
+
+00:05:01.280 --> 00:05:04.637
+C'est un no go, et tu expliques ce qu'il faut pour en sortir.
+
+00:05:05.237 --> 00:05:07.660
+Entre les deux, le go sous conditions.
+
+00:05:07.660 --> 00:05:10.360
+On livre, mais on désactive une fonction,
+
+00:05:10.360 --> 00:05:13.640
+on prévient le support, on surveille un chiffre précis.
+
+00:05:13.640 --> 00:05:16.620
+Chaque condition a un responsable et une date.
+
+00:05:16.620 --> 00:05:19.122
+Sinon, ce n'est pas une condition, c'est un vœu.
+
+00:05:19.722 --> 00:05:22.560
+Et retiens bien ceci : tu donnes un avis,
+
+00:05:22.560 --> 00:05:24.600
+tu ne portes pas seul la décision.
+
+00:05:24.600 --> 00:05:28.440
+Elle revient à la personne responsable du risque pour l'entreprise.
+
+00:05:28.440 --> 00:05:31.000
+Si elle choisit de livrer malgré ton avis,
+
+00:05:31.000 --> 00:05:35.093
+garde une trace écrite, sans rancune, et aide l'équipe à surveiller.
+
+00:05:36.093 --> 00:05:40.460
+Écrivons l'avis de notre fil rouge, l'API avec ses huit défauts.
+
+00:05:40.460 --> 00:05:43.400
+Il tient sur un écran, et l'avis est tout en haut.
+
+00:05:43.400 --> 00:05:46.750
+Un directeur pressé doit pouvoir s'arrêter à la deuxième ligne.
+
+00:05:47.351 --> 00:05:50.260
+Ensuite, les raisons, avec les mots du client.
+
+00:05:50.260 --> 00:05:52.760
+Il peut voir le compte d'un autre, payer deux fois,
+
+00:05:52.760 --> 00:05:57.071
+ou perdre son argent. Personne ne demandera pourquoi la réponse est non.
+
+00:05:57.671 --> 00:06:00.420
+Puis les faits : vingt cas joués, onze réussis.
+
+00:06:00.420 --> 00:06:03.060
+Et juste en dessous, ce qui n'a pas été testé.
+
+00:06:03.060 --> 00:06:06.132
+Cette ligne montre ton honnêteté, et elle te protège.
+
+00:06:06.732 --> 00:06:09.080
+Pour finir, le chemin vers le oui.
+
+00:06:09.080 --> 00:06:11.420
+Un bon non ouvre toujours une porte.
+
+00:06:11.420 --> 00:06:13.920
+Il dit précisément quoi corriger, quoi rejouer,
+
+00:06:13.920 --> 00:06:15.352
+et quand on en reparle.
+
+00:06:16.352 --> 00:06:19.040
+Annoncer une mauvaise nouvelle est un art.
+
+00:06:19.040 --> 00:06:20.720
+Les mêmes faits peuvent créer une dispute,
+
+00:06:20.720 --> 00:06:22.015
+ou une décision.
+
+00:06:22.615 --> 00:06:25.320
+À gauche, la phrase installe un combat.
+
+00:06:25.320 --> 00:06:28.320
+Tu deviens le policier, les développeurs se défendent,
+
+00:06:28.320 --> 00:06:31.047
+et le Product Owner cherche comment te contourner.
+
+00:06:31.647 --> 00:06:34.640
+À droite, tu parles du client, et tu proposes.
+
+00:06:34.640 --> 00:06:37.800
+Par exemple : on peut livrer demain sans la fonction d'annulation,
+
+00:06:37.800 --> 00:06:39.940
+ou livrer lundi avec tout.
+
+00:06:39.940 --> 00:06:42.180
+Je recommande la première solution.
+
+00:06:42.180 --> 00:06:45.320
+Tu restes ferme sur le risque, et souple sur les chemins.
+
+00:06:45.320 --> 00:06:49.013
+C'est exactement ce qu'on attend d'une personne qui pilote la qualité.
+
+00:06:50.013 --> 00:06:52.195
+À toi de décider, sur un cas inventé.
+
+00:06:52.195 --> 00:06:55.640
+Deux cent vingt tests étaient prévus, deux cent dix ont été joués,
+
+00:06:55.640 --> 00:06:57.340
+et deux cent quatre sont réussis.
+
+00:06:57.340 --> 00:07:02.080
+Il reste un défaut majeur : l'export comptable est faux dans un cas particulier,
+
+00:07:02.080 --> 00:07:04.713
+mais on peut le corriger à la main.
+
+00:07:04.713 --> 00:07:07.780
+Dix tests n'ont pas été joués, sur un ancien navigateur.
+
+00:07:07.780 --> 00:07:10.800
+Et le retour en arrière a été essayé avec succès.
+
+00:07:11.400 --> 00:07:14.929
+Donne ton avis, avec deux ou trois conditions s'il en faut.
+
+00:07:14.929 --> 00:07:17.575
+Mets la vidéo en pause, et écris-le vraiment.
+
+00:07:22.575 --> 00:07:25.160
+Mon avis est favorable, sous conditions.
+
+00:07:25.160 --> 00:07:27.660
+Mais d'abord, il y a un piège dans l'énoncé.
+
+00:07:27.660 --> 00:07:28.517
+L'avais-tu vu ?
+
+00:07:29.117 --> 00:07:32.900
+Six tests ont échoué, et on ne parle que d'un seul défaut.
+
+00:07:32.900 --> 00:07:34.620
+D'où viennent les autres échecs ?
+
+00:07:34.620 --> 00:07:37.460
+Tant que je ne le sais pas, je ne donne aucun avis.
+
+00:07:37.460 --> 00:07:40.023
+Supposons ici qu'ils ont tous la même cause.
+
+00:07:40.623 --> 00:07:44.000
+Première condition, la comptabilité est prévenue par écrit,
+
+00:07:44.000 --> 00:07:48.050
+et une personne nommée contrôle chaque export jusqu'à la correction.
+
+00:07:48.650 --> 00:07:54.100
+Deuxième condition, on regarde combien de clients utilisent encore l'ancien navigateur.
+
+00:07:54.100 --> 00:07:56.400
+S'ils sont très peu, on accepte.
+
+00:07:56.400 --> 00:07:59.369
+S'ils sont nombreux, on joue ces dix tests demain matin.
+
+00:07:59.969 --> 00:08:02.600
+Et la correction de l'export a une date.
+
+00:08:02.600 --> 00:08:05.960
+Un défaut accepté sans date devient un défaut permanent.
+
+00:08:05.960 --> 00:08:09.820
+Si l'export servait à une déclaration légale la semaine prochaine,
+
+00:08:09.820 --> 00:08:12.440
+mon avis changerait. Le contexte décide,
+
+00:08:12.440 --> 00:08:13.722
+pas le pourcentage.
+
+00:08:14.722 --> 00:08:17.520
+Malgré tout, un incident arrivera un jour.
+
+00:08:17.520 --> 00:08:19.235
+Ce qui compte, c'est la réaction.
+
+00:08:19.835 --> 00:08:23.020
+D'abord, on limite l'effet : retour en arrière,
+
+00:08:23.020 --> 00:08:26.500
+ou fonction coupée. On ne cherche pas encore la cause.
+
+00:08:26.500 --> 00:08:30.660
+Quand la baignoire déborde, on ferme le robinet avant d'appeler le plombier.
+
+00:08:30.660 --> 00:08:33.444
+Puis tu vérifies que le service est vraiment rétabli.
+
+00:08:34.044 --> 00:08:36.700
+Ensuite, au calme, on cherche les causes,
+
+00:08:36.700 --> 00:08:38.560
+sans désigner de coupable.
+
+00:08:38.560 --> 00:08:40.000
+Demande plusieurs fois pourquoi.
+
+00:08:40.000 --> 00:08:44.192
+Et ajoute la question du QA : pourquoi nos contrôles ne l'ont-ils pas vu ?
+
+00:08:44.792 --> 00:08:48.860
+On choisit enfin peu d'actions, chacune avec un nom et une date.
+
+00:08:48.860 --> 00:08:51.160
+Un nouveau test est souvent nécessaire.
+
+00:08:51.160 --> 00:08:52.740
+Il est rarement suffisant.
+
+00:08:52.740 --> 00:08:55.060
+Il faut parfois changer une règle d'équipe,
+
+00:08:55.060 --> 00:08:57.754
+une alerte, ou la manière d'écrire les demandes.
+
+00:08:58.754 --> 00:09:02.500
+Garde peu d'indicateurs, et relie chacun à une décision.
+
+00:09:02.500 --> 00:09:03.906
+Le reste est du décor.
+
+00:09:04.506 --> 00:09:06.600
+Tu disposes de trois réponses.
+
+00:09:06.600 --> 00:09:08.820
+Un oui, un oui avec des conditions datées,
+
+00:09:08.820 --> 00:09:10.735
+et un non qui montre le chemin.
+
+00:09:11.335 --> 00:09:14.000
+Annonce toujours ce qui n'a pas été testé.
+
+00:09:14.000 --> 00:09:17.301
+C'est la base de la confiance entre toi et ceux qui décident.
+
+00:09:17.901 --> 00:09:21.620
+Tu sais tester, automatiser, mesurer et conseiller.
+
+00:09:21.620 --> 00:09:25.220
+Il reste une dernière marche : emmener une équipe avec toi.
+
+00:09:25.220 --> 00:09:28.360
+Dans le dernier module, nous parlerons du rôle de QA Lead,
+
+00:09:28.360 --> 00:09:30.377
+et de l'entretien qui y mène.
