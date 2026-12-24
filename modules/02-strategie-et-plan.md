@@ -23,13 +23,13 @@ Savoir où l'on va avant de courir
 
 === schema | De l'objectif à la décision
 ```mermaid
-flowchart TD
-  A["Objectifs métier"] --> B["Analyse des risques"]
+flowchart LR
+  A["Objectifs<br/>métier"] --> B["Analyse<br/>des risques"]
   B --> C["Stratégie"]
   C --> D["Plan"]
   D --> E["Tests"]
   E --> F["Mesures"]
-  F --> G["Avis de livraison"]
+  F --> G["Avis de<br/>livraison"]
   F -->|"ajuster"| B
 ```
 @@ Voici le chemin complet. Il part d'un objectif et il se termine par une décision. Tout ce qui n'aide pas à cette décision est de la décoration.

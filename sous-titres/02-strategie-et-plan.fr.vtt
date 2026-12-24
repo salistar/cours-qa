@@ -24,19 +24,19 @@ la stratégie et le plan. Pense à une équipe de football.
 00:00:23.415 --> 00:00:26.300
 La stratégie, c'est la façon de jouer du club.
 
-00:00:26.300 --> 00:00:29.843
+00:00:26.300 --> 00:00:29.460
 On défend haut, on forme des jeunes, on joue vite vers l'avant.
 
-00:00:29.843 --> 00:00:35.100
+00:00:29.460 --> 00:00:35.100
 Elle change rarement. En test, elle dit par exemple que chaque règle de calcul est vérifiée
 
 00:00:35.100 --> 00:00:40.151
 par un test unitaire, et que l'interface graphique reste réservée aux grands parcours.
 
-00:00:40.751 --> 00:00:43.740
+00:00:40.751 --> 00:00:43.780
 Le plan, c'est la préparation du match de samedi.
 
-00:00:43.740 --> 00:00:46.380
+00:00:43.780 --> 00:00:46.380
 Quel adversaire, quels joueurs, quelle heure.
 
 00:00:46.380 --> 00:00:49.020
@@ -51,10 +51,10 @@ et à quelles conditions on s'arrête.
 00:00:53.806 --> 00:00:57.820
 Une petite équipe peut très bien mettre les deux sur la même page.
 
-00:00:57.820 --> 00:01:00.220
+00:00:57.820 --> 00:01:00.200
 Ce n'est pas le nombre de documents qui compte,
 
-00:01:00.220 --> 00:01:01.570
+00:01:00.200 --> 00:01:01.570
 c'est la clarté des choix.
 
 00:01:02.570 --> 00:01:08.120
@@ -63,40 +63,40 @@ Voici le chemin complet. Il part d'un objectif et il se termine par une décisio
 00:01:08.120 --> 00:01:11.523
 Tout ce qui n'aide pas à cette décision est de la décoration.
 
-00:01:12.123 --> 00:01:14.600
+00:01:12.123 --> 00:01:14.620
 On commence par les objectifs du métier.
 
-00:01:14.600 --> 00:01:18.280
+00:01:14.620 --> 00:01:18.300
 Que veut-on réussir ? Puis on cherche ce qui pourrait l'empêcher :
 
-00:01:18.280 --> 00:01:23.080
+00:01:18.300 --> 00:01:23.060
 ce sont les risques. Si l'objectif est de permettre des virements en toute confiance,
 
-00:01:23.080 --> 00:01:25.280
+00:01:23.060 --> 00:01:25.280
 un double débit est un risque majeur.
 
 00:01:25.280 --> 00:01:26.982
 Une couleur un peu pâle, non.
 
-00:01:27.582 --> 00:01:31.520
+00:01:27.582 --> 00:01:31.500
 Les risques guident la stratégie, donc la manière de tester.
 
-00:01:31.520 --> 00:01:33.760
+00:01:31.500 --> 00:01:34.040
 Le plan transforme cette manière en actions,
 
-00:01:33.760 --> 00:01:35.564
+00:01:34.040 --> 00:01:35.564
 avec des noms et des dates.
 
-00:01:36.164 --> 00:01:41.000
+00:01:36.164 --> 00:01:41.020
 Les tests produisent des mesures, et ces mesures nourrissent un avis de livraison.
 
-00:01:41.000 --> 00:01:43.740
+00:01:41.020 --> 00:01:43.740
 Remarque la flèche qui remonte vers les risques :
 
-00:01:43.740 --> 00:01:46.540
+00:01:43.740 --> 00:01:46.560
 quand un test te surprend, tu révises ton analyse.
 
-00:01:46.540 --> 00:01:50.870
+00:01:46.560 --> 00:01:50.870
 Un plan qui ne change jamais est un plan que personne ne regarde.
 
 00:01:51.870 --> 00:01:54.800
@@ -117,28 +117,28 @@ Qu'est-ce qui change ? Les défauts se cachent souvent dans le code récent,
 00:02:08.580 --> 00:02:10.514
 et dans ce qui est branché dessus.
 
-00:02:11.114 --> 00:02:13.060
+00:02:11.114 --> 00:02:12.640
 Quel serait le pire incident ?
 
-00:02:13.060 --> 00:02:16.160
+00:02:12.640 --> 00:02:16.160
 Pose cette question au métier, puis tais-toi et écoute.
 
 00:02:16.160 --> 00:02:18.621
 La réponse te donne ta première priorité.
 
-00:02:19.221 --> 00:02:22.700
+00:02:19.221 --> 00:02:22.760
 De quoi dépend-on ? Un service de paiement externe,
 
-00:02:22.700 --> 00:02:25.340
+00:02:22.760 --> 00:02:25.340
 une autre équipe, un serveur partagé.
 
 00:02:25.340 --> 00:02:27.820
 Chaque dépendance peut te bloquer une semaine.
 
-00:02:28.420 --> 00:02:33.980
+00:02:28.420 --> 00:02:33.960
 Et enfin, la date. Si elle est fixe, alors c'est le périmètre qui devient négociable.
 
-00:02:33.980 --> 00:02:37.322
+00:02:33.960 --> 00:02:37.322
 Il faut le dire dès le premier jour, pas la veille de la livraison.
 
 00:02:38.322 --> 00:02:40.777
@@ -147,10 +147,10 @@ Voilà la structure que je te propose.
 00:02:40.777 --> 00:02:45.106
 Six rubriques, une page. Je l'illustre avec notre API de virements.
 
-00:02:45.706 --> 00:02:48.160
+00:02:45.706 --> 00:02:48.120
 Le périmètre dit ce que l'on teste.
 
-00:02:48.160 --> 00:02:50.760
+00:02:48.120 --> 00:02:50.760
 La ligne juste en dessous est la plus oubliée :
 
 00:02:50.760 --> 00:02:55.700
@@ -165,10 +165,10 @@ il le dit maintenant.
 00:03:00.698 --> 00:03:05.040
 Les risques disent de quoi on a peur, l'approche dit comment on y répond.
 
-00:03:05.040 --> 00:03:07.320
+00:03:05.040 --> 00:03:07.340
 Les deux lignes doivent se correspondre.
 
-00:03:07.320 --> 00:03:08.960
+00:03:07.340 --> 00:03:08.960
 On craint un double débit ?
 
 00:03:08.960 --> 00:03:12.754
@@ -186,31 +186,31 @@ Enfin, les critères disent quand on peut s'arrêter.
 00:03:24.000 --> 00:03:25.621
 Nous y revenons tout de suite.
 
-00:03:26.621 --> 00:03:29.420
+00:03:26.621 --> 00:03:29.400
 Un critère d'entrée autorise à commencer.
 
-00:03:29.420 --> 00:03:31.700
+00:03:29.400 --> 00:03:32.080
 Un critère de sortie autorise à s'arrêter.
 
-00:03:31.700 --> 00:03:35.227
+00:03:32.080 --> 00:03:35.227
 Sans eux, on commence trop tôt, et on ne finit jamais.
 
-00:03:35.827 --> 00:03:38.940
+00:03:35.827 --> 00:03:38.960
 Avant de tester, je veux une version installée,
 
-00:03:38.940 --> 00:03:42.600
+00:03:38.960 --> 00:03:42.620
 un test rapide réussi, des données et des règles comprises.
 
-00:03:42.600 --> 00:03:45.420
+00:03:42.620 --> 00:03:45.420
 Ce test rapide s'appelle un smoke test.
 
 00:03:45.420 --> 00:03:50.153
 Il répond à une seule question : cette version mérite-t-elle qu'on passe la journée dessus ?
 
-00:03:50.753 --> 00:03:54.200
+00:03:50.753 --> 00:03:54.220
 Pour s'arrêter, je veux que les cas critiques aient été joués,
 
-00:03:54.200 --> 00:03:56.200
+00:03:54.220 --> 00:03:56.200
 qu'aucun défaut bloquant ne reste ouvert,
 
 00:03:56.200 --> 00:04:00.900
@@ -225,37 +225,37 @@ Garde peu de critères. Cinq critères vérifiés à chaque fois valent mieux qu
 00:04:11.680 --> 00:04:13.109
 dans un document oublié.
 
-00:04:14.109 --> 00:04:18.520
+00:04:14.109 --> 00:04:18.500
 À toi de choisir. Quel critère de sortie peux-tu vraiment vérifier ?
 
-00:04:18.520 --> 00:04:20.840
+00:04:18.500 --> 00:04:20.820
 L'application doit être de bonne qualité ?
 
-00:04:20.840 --> 00:04:25.422
+00:04:20.820 --> 00:04:25.422
 L'équipe se sent prête ? Ou bien, tous les cas de priorité un sont joués et réussis ?
 
-00:04:26.022 --> 00:04:30.000
+00:04:26.022 --> 00:04:30.060
 Réfléchis. Imagine deux personnes qui contrôlent le même critère,
 
-00:04:30.000 --> 00:04:33.184
+00:04:30.060 --> 00:04:33.184
 chacune de leur côté. Trouveraient-elles la même réponse ?
 
 00:04:39.784 --> 00:04:43.480
 C'est la réponse C. Deux personnes arrivent au même résultat,
 
-00:04:43.480 --> 00:04:46.580
+00:04:43.480 --> 00:04:46.560
 car il suffit de compter. La réponse A est trop vague :
 
-00:04:46.580 --> 00:04:49.980
+00:04:46.560 --> 00:04:50.020
 bonne, selon qui ? La réponse B décrit un sentiment.
 
-00:04:49.980 --> 00:04:53.162
+00:04:50.020 --> 00:04:53.162
 Il est utile d'en parler, mais il ne permet pas de trancher.
 
-00:04:54.162 --> 00:04:58.720
+00:04:54.162 --> 00:04:58.740
 La stratégie doit aussi dire à quel étage on vérifie chaque chose.
 
-00:04:58.720 --> 00:05:03.504
+00:04:58.740 --> 00:05:03.504
 La règle est simple : on teste au niveau le plus bas capable de montrer le défaut.
 
 00:05:04.104 --> 00:05:06.680
@@ -276,40 +276,40 @@ on passe par l'API. On vérifie les refus,
 00:05:18.880 --> 00:05:21.712
 les droits et les données, sans ouvrir de navigateur.
 
-00:05:22.312 --> 00:05:26.560
+00:05:22.312 --> 00:05:26.540
 Et pour un parcours complet, de la connexion jusqu'à la confirmation,
 
-00:05:26.560 --> 00:05:30.040
+00:05:26.540 --> 00:05:30.060
 on passe par l'écran. C'est le plus proche de l'utilisateur,
 
-00:05:30.040 --> 00:05:32.580
+00:05:30.060 --> 00:05:32.560
 mais aussi le plus lent et le plus fragile.
 
-00:05:32.580 --> 00:05:36.656
+00:05:32.560 --> 00:05:36.656
 On en garde donc peu. Nous dessinerons cette pyramide au module sept.
 
-00:05:37.656 --> 00:05:40.520
+00:05:37.656 --> 00:05:40.480
 On va te demander combien de temps il te faut.
 
-00:05:40.520 --> 00:05:42.242
+00:05:40.480 --> 00:05:42.242
 Voici comment répondre honnêtement.
 
-00:05:42.842 --> 00:05:45.317
+00:05:42.842 --> 00:05:45.780
 D'abord, découpe. Comprendre la demande,
 
-00:05:45.317 --> 00:05:48.300
+00:05:45.780 --> 00:05:48.280
 concevoir les cas, préparer les données,
 
-00:05:48.300 --> 00:05:51.660
+00:05:48.280 --> 00:05:51.660
 exécuter, vérifier les corrections, rédiger le bilan.
 
 00:05:51.660 --> 00:05:54.250
 On oublie presque toujours les deux dernières tâches.
 
-00:05:54.850 --> 00:05:56.640
+00:05:54.850 --> 00:05:56.620
 Ensuite, donne trois durées.
 
-00:05:56.640 --> 00:05:58.852
+00:05:56.620 --> 00:05:58.852
 Par exemple douze jours si tout va bien,
 
 00:05:58.852 --> 00:06:02.220
@@ -324,37 +324,37 @@ on ajoute les deux autres, et on divise le tout par six.
 00:06:07.940 --> 00:06:09.887
 Ici, on obtient vingt-deux jours.
 
-00:06:10.487 --> 00:06:13.040
+00:06:10.487 --> 00:06:13.540
 Annonce une fourchette autour de ce résultat.
 
-00:06:13.040 --> 00:06:16.480
+00:06:13.540 --> 00:06:16.480
 Dire entre dix-sept et vingt-sept jours est plus honnête,
 
 00:06:16.480 --> 00:06:20.690
 et plus utile, que d'annoncer vingt-deux jours avec un air sûr de soi.
 
-00:06:21.290 --> 00:06:23.660
+00:06:21.290 --> 00:06:23.580
 Enfin, écris tes hypothèses.
 
-00:06:23.660 --> 00:06:27.720
+00:06:23.580 --> 00:06:27.720
 Ce chiffre suppose un environnement disponible et des règles stables.
 
 00:06:27.720 --> 00:06:31.586
 Si une hypothèse tombe, tout le monde comprend pourquoi la durée bouge.
 
-00:06:32.586 --> 00:06:35.960
+00:06:32.586 --> 00:06:35.980
 Regardons un plan complet, celui de notre API.
 
-00:06:35.960 --> 00:06:39.648
+00:06:35.980 --> 00:06:39.648
 Il tient sur un écran, et tu le retrouveras dans les travaux pratiques.
 
-00:06:40.248 --> 00:06:42.760
+00:06:40.248 --> 00:06:42.800
 L'objectif tient en une phrase.
 
-00:06:42.760 --> 00:06:46.480
+00:06:42.800 --> 00:06:46.380
 Les trois risques sont écrits avec des mots que le métier comprend.
 
-00:06:46.480 --> 00:06:50.592
+00:06:46.380 --> 00:06:50.592
 Personne n'a besoin d'être informaticien pour avoir peur d'un double débit.
 
 00:06:51.192 --> 00:06:54.060
@@ -363,19 +363,19 @@ L'approche annonce vingt cas rejoués à chaque version,
 00:06:54.060 --> 00:06:55.869
 et une heure d'exploration.
 
-00:06:55.869 --> 00:07:00.200
+00:06:55.869 --> 00:06:59.740
 Explorer, c'est chercher librement, mais avec un but et une durée.
 
-00:07:00.200 --> 00:07:03.540
+00:06:59.740 --> 00:07:03.520
 Les deux se complètent : les cas protègent ce que l'on connaît,
 
-00:07:03.540 --> 00:07:06.238
+00:07:03.520 --> 00:07:06.238
 l'exploration découvre ce que l'on n'avait pas prévu.
 
-00:07:06.838 --> 00:07:09.880
+00:07:06.838 --> 00:07:09.820
 Enfin, l'entrée, la sortie et le bilan.
 
-00:07:09.880 --> 00:07:12.580
+00:07:09.820 --> 00:07:12.580
 Chaque critère se vérifie par oui ou par non.
 
 00:07:12.580 --> 00:07:14.980
@@ -387,10 +387,10 @@ et c'est exactement ce que nous construirons au module huit.
 00:07:19.507 --> 00:07:23.113
 Avant l'exercice, trois erreurs que je te conseille d'éviter.
 
-00:07:23.713 --> 00:07:25.860
+00:07:23.713 --> 00:07:25.280
 Recopier un énorme modèle.
 
-00:07:25.860 --> 00:07:27.960
+00:07:25.280 --> 00:07:27.960
 Tu passes trois jours à remplir des cases,
 
 00:07:27.960 --> 00:07:30.290
@@ -402,34 +402,34 @@ L'écrire seul. Fais-le relire par un développeur et par le métier.
 00:07:34.654 --> 00:07:39.036
 Quinze minutes de discussion révèlent souvent un risque que tu n'avais pas vu.
 
-00:07:39.636 --> 00:07:43.540
+00:07:39.636 --> 00:07:43.520
 Et ne plus le rouvrir. Relis-le à chaque changement important.
 
-00:07:43.540 --> 00:07:46.500
+00:07:43.520 --> 00:07:46.480
 Si le périmètre grandit et que la date ne bouge pas,
 
-00:07:46.500 --> 00:07:50.632
+00:07:46.480 --> 00:07:50.632
 c'est écrit noir sur blanc, et la discussion devient beaucoup plus calme.
 
-00:07:51.632 --> 00:07:54.500
+00:07:51.632 --> 00:07:54.040
 Passons à un exercice, sur un cas d'école.
 
-00:07:54.500 --> 00:07:57.501
+00:07:54.040 --> 00:07:57.680
 Un site de vente ajoute le paiement en plusieurs fois.
 
-00:07:57.501 --> 00:08:01.760
+00:07:57.680 --> 00:08:01.420
 Écris trois éléments que tu testes, et deux éléments que tu exclus,
 
-00:08:01.760 --> 00:08:03.250
+00:08:01.420 --> 00:08:03.250
 avec une raison pour chacun.
 
-00:08:03.850 --> 00:08:06.980
+00:08:03.850 --> 00:08:07.000
 Pour les exclusions, ne cherche pas une excuse.
 
-00:08:06.980 --> 00:08:10.340
+00:08:07.000 --> 00:08:10.320
 Cherche une vraie raison : c'est testé par quelqu'un d'autre,
 
-00:08:10.340 --> 00:08:13.785
+00:08:10.320 --> 00:08:13.785
 cela ne change pas, ou presque personne ne l'utilise.
 
 00:08:13.785 --> 00:08:15.178
@@ -438,31 +438,31 @@ Mets la vidéo en pause.
 00:08:20.178 --> 00:08:22.260
 Voici une correction possible.
 
-00:08:22.260 --> 00:08:24.000
+00:08:22.260 --> 00:08:23.980
 Tu as peut-être fait d'autres choix.
 
-00:08:24.000 --> 00:08:25.463
+00:08:23.980 --> 00:08:25.463
 L'important, c'est la raison.
 
-00:08:26.063 --> 00:08:31.040
+00:08:26.063 --> 00:08:31.000
 On teste le calcul des échéances, car une erreur d'arrondi touche l'argent du client.
 
-00:08:31.040 --> 00:08:33.460
+00:08:31.000 --> 00:08:33.460
 On teste le refus par l'organisme de crédit,
 
 00:08:33.460 --> 00:08:37.675
 et le remboursement partiel, où les règles deviennent vite complexes.
 
-00:08:38.275 --> 00:08:40.920
+00:08:38.275 --> 00:08:40.940
 Le paiement classique n'a pas été modifié,
 
-00:08:40.920 --> 00:08:43.520
+00:08:40.940 --> 00:08:43.060
 mais il partage du code avec le nouveau.
 
-00:08:43.520 --> 00:08:47.200
+00:08:43.060 --> 00:08:47.300
 On ne l'exclut pas : on lui réserve une régression courte.
 
-00:08:47.200 --> 00:08:50.892
+00:08:47.300 --> 00:08:50.892
 La régression, c'est vérifier que ce qui marchait marche encore.
 
 00:08:51.492 --> 00:08:54.480
@@ -480,16 +480,16 @@ La stratégie fixe une façon de tester qui dure.
 00:09:05.120 --> 00:09:08.855
 Le plan l'applique à une version, avec des personnes et des dates.
 
-00:09:09.455 --> 00:09:12.380
+00:09:09.455 --> 00:09:12.420
 Une page suffit, si elle répond aux vraies questions :
 
-00:09:12.380 --> 00:09:14.669
+00:09:12.420 --> 00:09:14.669
 quoi, pourquoi, comment, avec qui, et jusqu'où.
 
-00:09:15.269 --> 00:09:17.980
+00:09:15.269 --> 00:09:18.320
 N'oublie jamais d'écrire ce que tu ne testes pas.
 
-00:09:17.980 --> 00:09:22.437
+00:09:18.320 --> 00:09:22.437
 C'est cette ligne qui te protège, et qui protège l'équipe des malentendus.
 
 00:09:23.037 --> 00:09:26.100
@@ -498,8 +498,8 @@ Ton plan est prêt, il faut maintenant le remplir.
 00:09:26.100 --> 00:09:29.660
 Dans le prochain module, nous écrirons de bons cas de test,
 
-00:09:29.660 --> 00:09:32.680
+00:09:29.660 --> 00:09:32.700
 puis des scénarios en langage courant avec Gherkin.
 
-00:09:32.680 --> 00:09:33.791
+00:09:32.700 --> 00:09:33.791
 À tout de suite.
